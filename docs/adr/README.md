@@ -31,5 +31,8 @@ TUI 側（データ表現・config・カタログ）は `../clap-mml-render-tui/
 | [0021](0021-offline-render-serializes-instance-creation.md) | オフライン render は instance 生成を全 plugin 一律に直列化する |
 | [0022](0022-six-sines-sxsnp-state-and-github-factory.md) | Six Sines: `.sxsnp` は CLAP state として流し、factory は GitHub から取得する |
 | [0023](0023-tyrelln6-h2p.md) | TyrellN6: `.h2p` は CLAP state として流し、音色置き場は registry から読む |
+| [0024](0024-host-independent-surge-patch-state.md) | Surge FXP の CLAP state 変換をホスト非依存 API として共用する |
+| [0025](0025-native-patch-state-preparation-gate.md) | 一時 renderer から別 host へ音色 state を転送する検証ゲート |
 | [0026](0026-patch-tag-decides-the-owner.md) | patch 文字列は `<パス><拡張子>:<タグ>`。拡張子が loader を、タグが所有者を決める（0007 を置き換え） |
 | [0027](0027-zebralette3-h2p-tag.md) | Zebralette3: `.h2p` を `:z` のタグで受け、ロード前に `#AM=` で製品を照合する |
+| [0028](0028-preset-origin-official-list.md) | preset が同梱か手動導入かは公式の同梱リストだけで決める（リストに無い物は手動導入） |

@@ -17,7 +17,9 @@
 //! プラグインの違いを知らないまま動く。
 //!
 //! 音色選択の一覧向けの [`collect_patch_listing`] は、同じ音を鳴らす Dexed の program を
-//! path 順で先頭の 1 件へまとめる。まとめられた program も path を指定すれば従来どおり読める。
+//! path 順で先頭の 1 件へまとめる。ただし [`crate::dexed::MERGE_FALLBACK_CARTRIDGE_DIRS`] の下の
+//! program は、他の置き場に同じ音が無いときだけ残す。まとめられた program も path を指定すれば
+//! 従来どおり読める。
 
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
@@ -69,10 +71,24 @@ pub fn collect_patch_listing(
     patches_dir: &str,
     mut on_diagnostic: impl FnMut(String),
 ) -> Result<Vec<CollectedPatch>> {
-    Ok(merge_same_voices(collect_sorted(
-        patches_dir,
-        &mut on_diagnostic,
-    )?))
+    let mut found = collect_sorted(patches_dir, &mut on_diagnostic)?;
+    // 残す 1 件は優先度の高い置き場から選ぶ。並べ替えは安定なので、同じ優先度の中は path 順のまま。
+    found.sort_by_key(|patch| is_merge_fallback(Path::new(patches_dir), &patch.path));
+    let mut listed = merge_same_voices(found);
+    listed.sort_by(|a, b| a.path.cmp(&b.path));
+    Ok(listed)
+}
+
+/// 同じ音の program をまとめるとき、他の置き場に同じ音が無い場合だけ残す側の cartridge か。
+fn is_merge_fallback(patches_dir: &Path, path: &Path) -> bool {
+    path.strip_prefix(patches_dir)
+        .ok()
+        .and_then(|relative| relative.components().next())
+        .is_some_and(|first| {
+            crate::dexed::MERGE_FALLBACK_CARTRIDGE_DIRS
+                .iter()
+                .any(|dir| first.as_os_str() == *dir)
+        })
 }
 
 fn collect_sorted(

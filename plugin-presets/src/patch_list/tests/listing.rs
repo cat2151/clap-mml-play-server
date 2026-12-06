@@ -64,3 +64,42 @@ fn collect_patches_keeps_every_program_even_when_voices_are_the_same() {
     assert_eq!(patches.len(), 65);
     let _ = std::fs::remove_dir_all(&tmp_dir);
 }
+
+#[test]
+fn listing_keeps_the_selection_instead_of_the_fallback_archive() {
+    let tmp_dir = std::env::temp_dir().join("cmrt_test_patch_listing_fallback");
+    let _ = std::fs::remove_dir_all(&tmp_dir);
+    let archive = tmp_dir.join(crate::dexed::MERGE_FALLBACK_CARTRIDGE_DIRS[0]);
+    let selection = tmp_dir.join("Selection");
+    std::fs::create_dir_all(&archive).unwrap();
+    std::fs::create_dir_all(&selection).unwrap();
+    // path 順では archive（"D…"）が selection（"S…"）より前に来る。
+    std::fs::write(
+        archive.join("A.syx"),
+        test_cartridge_bytes_with_params(&[(0, "BELL", 1), (1, "ONLY", 3)]),
+    )
+    .unwrap();
+    std::fs::write(
+        selection.join("B.syx"),
+        test_cartridge_bytes_with_params(&[(0, "BELL 2", 1)]),
+    )
+    .unwrap();
+    let base = tmp_dir.to_str().unwrap();
+
+    let listed: Vec<String> = collect_patch_listing(base)
+        .unwrap()
+        .into_iter()
+        .map(|patch| to_relative(base, &patch.path))
+        .collect();
+
+    let archive_dir = crate::dexed::MERGE_FALLBACK_CARTRIDGE_DIRS[0];
+    assert_eq!(
+        listed,
+        vec![
+            format!("{archive_dir}/A.syx/01 ONLY"),
+            "Selection/B.syx/00 BELL 2".to_string(),
+            "Selection/B.syx/01 (no name)".to_string(),
+        ]
+    );
+    let _ = std::fs::remove_dir_all(&tmp_dir);
+}

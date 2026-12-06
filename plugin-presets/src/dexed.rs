@@ -16,6 +16,9 @@ mod voice;
 /// 黙って無視され「操作は成功したのに音が変わらない」。`cmrt_server_config` の同名定数は profile の同定用。
 pub const DEXED_PLUGIN_ID: &str = "com.digital-suburban.dexed";
 
+/// 同じ音をまとめるとき最後に回す寄せ集め archive の dir 名。先に回すと選集の program が吸収される。
+pub const MERGE_FALLBACK_CARTRIDGE_DIRS: &[&str] = &["Dexed_cart_1.0"];
+
 pub use cartridge::{
     parse_dx7_cartridge, Dx7Cartridge, DX7_BULK_DUMP_LEN, DX7_PROGRAMS_PER_CARTRIDGE,
 };

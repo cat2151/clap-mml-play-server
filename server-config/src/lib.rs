@@ -19,6 +19,7 @@ mod paths;
 mod plugin_defaults;
 mod plugin_identity;
 mod plugin_profile;
+mod preset_origin;
 mod primary_plugin;
 mod u_he_products;
 
@@ -59,6 +60,7 @@ pub use plugin_profile::{
     builtin_plugin_profiles, installed_plugin_profiles, merged_plugin_profiles, patch_form_of,
     PatchForm, PluginProfile,
 };
+pub use preset_origin::{preset_origin, PresetOrigin};
 pub use primary_plugin::{
     reject_retired_top_level_plugin_keys, resolve_primary_plugin_profile,
     PRIMARY_PLUGIN_PROFILE_NAME,
