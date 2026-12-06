@@ -140,7 +140,7 @@ fn installed_sforzando_roots_ignore_configured_dirs() {
     assert_eq!(plain.dirs, catalog.dirs);
 }
 
-/// 全 program の display が置き場のフォルダ名で始まり、解決すると元のファイルへ戻る。
+/// 全 program の display が置き場のラベルで始まり、解決すると元のファイルへ戻る。
 #[test]
 #[ignore = "実機の sforzando と ARIA の registry が要る"]
 fn installed_sforzando_displays_round_trip_through_per_root_base() {
@@ -148,17 +148,14 @@ fn installed_sforzando_displays_round_trip_through_per_root_base() {
 
     let resolution = resolve_patch_catalog(Some(crate::SFORZANDO_PLUGIN_ID), &plugin, None);
 
-    let root_names = resolution
-        .dirs
+    let crate::PatchBase::PerRoot(roots) = &resolution.base else {
+        panic!("{:?}", resolution.base);
+    };
+    let root_names = roots
         .iter()
-        .map(|dir| {
-            Path::new(dir)
-                .file_name()
-                .unwrap()
-                .to_string_lossy()
-                .into_owned()
-        })
+        .map(|root| root.label.clone())
         .collect::<Vec<_>>();
+    eprintln!("labels: {roots:?}");
     let patches = resolution.resolved_patches.unwrap();
     assert!(!patches.is_empty());
     let mut per_root = std::collections::BTreeMap::<String, usize>::new();

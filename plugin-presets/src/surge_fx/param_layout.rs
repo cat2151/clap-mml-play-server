@@ -11,7 +11,8 @@ use serde::{Deserialize, Serialize};
 
 use super::SURGE_FX_PARAM_COUNT;
 
-pub const PARAM_LAYOUT_CACHE_RELATIVE_PATH: &str = "patch-catalog/surge-fx-param-layouts.json";
+pub const PARAM_LAYOUT_CACHE_RELATIVE_PATH: &str =
+    "patch-catalog/cache/surge-fx-param-layouts.json";
 static LAYOUT_FILE: OnceLock<SurgeFxLayoutFile> = OnceLock::new();
 
 /// storage index (`.srgfx` の `pN`) 順の layout。具体的な表は exe に含めない。

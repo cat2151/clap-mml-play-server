@@ -197,7 +197,9 @@ fn describe_patch_finds_the_file_under_a_per_root_base() {
         "Vaporizer2",
         "Vaporizer2.clap",
         Some(VAPORIZER2_PLUGIN_ID.to_string()),
-        PatchBase::per_root(&[dir.to_string_lossy().into_owned()]),
+        PatchBase::per_root(vec![cmrt_server_config::PatchRoot::named_by_folder(
+            &dir.to_string_lossy(),
+        )]),
     );
     let patch = info.describe_patch("Presets/mono.vvp", None);
     let _ = std::fs::remove_dir_all(&root);

@@ -17,12 +17,35 @@ pub enum PatchBase {
     None,
     /// 全置き場を含む 1 本の親ディレクトリ。display はここからの相対。
     Shared(String),
-    /// 置き場ごとに基点を持つ。display は各置き場の**親**からの相対なので、
-    /// 先頭要素が置き場のフォルダ名になる（例 `Free Sounds/Programs/Piano.sfz`）。
+    /// 置き場ごとに基点を持つ。display の先頭要素は置き場のラベルで、残りは置き場からの相対
+    /// （例 `Free Sounds/Programs/Piano.sfz`）。
     ///
     /// 置き場の決まり方が互いに独立していて、共通の親に意味が無いプラグイン（Sforzando）用。
-    /// 置き場どうしが別ドライブにあっても相対化できる。
-    PerRoot(Vec<String>),
+    /// 置き場どうしが別ドライブにあっても相対化できる。ラベルが実フォルダ名と別なので、
+    /// 別の PC で置き場のフォルダ名が違っても display は変わらない。
+    PerRoot(Vec<PatchRoot>),
+}
+
+/// [`PatchBase::PerRoot`] の置き場 1 つ。
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct PatchRoot {
+    /// display の先頭要素。置き場どうしで重複させない。
+    pub label: String,
+    pub dir: String,
+}
+
+impl PatchRoot {
+    /// 置き場のフォルダ名をラベルにする。
+    pub fn named_by_folder(dir: &str) -> Self {
+        let label = Path::new(dir).file_name().map_or_else(
+            || dir.to_string(),
+            |name| name.to_string_lossy().into_owned(),
+        );
+        Self {
+            label,
+            dir: dir.to_string(),
+        }
+    }
 }
 
 impl PatchBase {
@@ -32,17 +55,17 @@ impl PatchBase {
     }
 
     /// 置き場ごとに基点を持つ。置き場が無ければ [`PatchBase::None`]。
-    pub fn per_root(dirs: &[String]) -> Self {
-        if dirs.is_empty() {
+    pub fn per_root(roots: Vec<PatchRoot>) -> Self {
+        if roots.is_empty() {
             Self::None
         } else {
-            Self::PerRoot(dirs.to_vec())
+            Self::PerRoot(roots)
         }
     }
 
     /// display を絶対パスへ直す。絶対パスはそのまま返す。
     ///
-    /// [`PatchBase::PerRoot`] では、先頭要素とフォルダ名が一致する置き場の親へ繋ぐ。
+    /// [`PatchBase::PerRoot`] では、先頭要素とラベルが一致する置き場へ残りを繋ぐ。
     /// どの置き場とも一致しなければ入力のまま返す（別の置き場を推測しない）。
     pub fn resolve(&self, patch: &str) -> String {
         if Path::new(patch).is_absolute() {
@@ -65,11 +88,20 @@ impl PatchBase {
         let path = dunce::simplified(path);
         let relative = match self {
             Self::None => None,
-            Self::Shared(base) => path.strip_prefix(dunce::simplified(Path::new(base))).ok(),
+            Self::Shared(base) => path
+                .strip_prefix(dunce::simplified(Path::new(base)))
+                .ok()
+                .map(Path::to_path_buf),
             Self::PerRoot(roots) => roots.iter().find_map(|root| {
-                let root = dunce::simplified(Path::new(root));
-                path.strip_prefix(root).ok()?;
-                path.strip_prefix(display_anchor(root)).ok()
+                let relative = path
+                    .strip_prefix(dunce::simplified(Path::new(&root.dir)))
+                    .ok()?;
+                let mut labeled = PathBuf::from(&root.label);
+                // 空を push すると末尾に区切りが付く。置き場そのものはラベルだけにする。
+                if !relative.as_os_str().is_empty() {
+                    labeled.push(relative);
+                }
+                Some(labeled)
             }),
         };
         match relative {
@@ -94,19 +126,11 @@ impl From<Option<String>> for PatchBase {
     }
 }
 
-/// display の先頭要素を置き場のフォルダ名にするための、相対化の起点（置き場の親）。
-fn display_anchor(root: &Path) -> &Path {
-    root.parent().unwrap_or(root)
-}
-
-fn resolve_per_root(roots: &[String], patch: &str) -> Option<String> {
+fn resolve_per_root(roots: &[PatchRoot], patch: &str) -> Option<String> {
     let mut parts = patch.split(['/', '\\']).filter(|part| !part.is_empty());
     let first = parts.next()?;
-    let root = roots.iter().map(Path::new).find(|root| {
-        root.file_name()
-            .is_some_and(|name| name.to_string_lossy() == first)
-    })?;
-    let mut path = PathBuf::from(root);
+    let root = roots.iter().find(|root| root.label == first)?;
+    let mut path = PathBuf::from(&root.dir);
     path.extend(parts);
     Some(path.to_string_lossy().into_owned())
 }

@@ -3,9 +3,9 @@ use super::*;
 #[test]
 fn apricot_factory_and_user_references_resolve_to_the_same_kind() {
     let mut apricot = fake_kind("Apricot", PatchForm::ApricotPreset, None);
-    apricot.core_cfg.patch_base = PatchBase::per_root(&[
-        "X:/plugins/Apricot.clap".into(),
-        "X:/Documents/Apricot Synthesizer/Patches".into(),
+    apricot.core_cfg.patch_base = PatchBase::per_root(vec![
+        cmrt_server_config::PatchRoot::named_by_folder("X:/plugins/Apricot.clap"),
+        cmrt_server_config::PatchRoot::named_by_folder("X:/Documents/Apricot Synthesizer/Patches"),
     ]);
     let kinds = vec![fake_kind("Surge XT", PatchForm::StateFile, None), apricot];
     let bases = PatchBases::from_kinds(&kinds);

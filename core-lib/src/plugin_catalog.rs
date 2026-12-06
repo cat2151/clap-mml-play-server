@@ -281,7 +281,7 @@ fn sforzando_patch_base(
         plugin_path,
         configured,
     );
-    let cached = source_cache::load_sforzando(plugin_path, &current.dirs);
+    let cached = source_cache::load_sforzando(plugin_path, &current);
     let (resolved, source) = match cached {
         Ok(cached) => (cached, "cache"),
         Err(error) => {

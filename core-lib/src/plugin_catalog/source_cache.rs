@@ -10,7 +10,7 @@ use cmrt_server_config::PatchCatalogResolution;
 use crate::path_identity::{path_key, same_path};
 
 const FORMAT_VERSION: u32 = 1;
-const CACHE_RELATIVE_PATH: &str = "patch-catalog/sources.json";
+const CACHE_RELATIVE_PATH: &str = "patch-catalog/cache/sources.json";
 
 #[derive(Deserialize)]
 struct SourceCache {
@@ -27,12 +27,14 @@ struct CachedSource {
     source_notices: Vec<String>,
 }
 
+/// cache の notices と、`current`（レジストリから引いた現在の root）の root・基点を合わせて返す。
+/// cache の root が `current` と違えば使わない。
 pub(super) fn load_sforzando(
     plugin_path: &str,
-    current_dirs: &[String],
+    current: &PatchCatalogResolution,
 ) -> Result<PatchCatalogResolution> {
     let path = cache_file_path().context("catalog source cacheの保存先を取得できません")?;
-    load_sforzando_from(&path, plugin_path, current_dirs).with_context(|| {
+    load_sforzando_from(&path, plugin_path, current).with_context(|| {
         "catalog source cacheを利用できません（`cmrt build-patch-catalog-cache` を実行してください）"
     })
 }
@@ -44,7 +46,7 @@ fn cache_file_path() -> Option<PathBuf> {
 fn load_sforzando_from(
     path: &Path,
     plugin_path: &str,
-    current_dirs: &[String],
+    current: &PatchCatalogResolution,
 ) -> Result<PatchCatalogResolution> {
     let bytes = std::fs::read(path)
         .with_context(|| format!("catalog source cacheを読めません: {}", path.display()))?;
@@ -65,7 +67,7 @@ fn load_sforzando_from(
                 && same_path(&source.plugin_path, plugin_path)
         })
         .context("catalog source cacheに現在のSforzandoがありません")?;
-    if !same_dirs(&source.dirs, current_dirs) {
+    if !same_dirs(&source.dirs, &current.dirs) {
         anyhow::bail!(
             "catalog source cacheが現在のSforzando rootと一致しません（`cmrt build-patch-catalog-cache` を実行してください）"
         );
@@ -75,7 +77,7 @@ fn load_sforzando_from(
         .is_empty()
         .then(|| "ARIA program sourceのrootを1件も解決できない".to_string());
     Ok(PatchCatalogResolution {
-        base: cmrt_server_config::PatchBase::per_root(&source.dirs),
+        base: current.base.clone(),
         dirs: source.dirs,
         source_error,
         notices: source.source_notices,

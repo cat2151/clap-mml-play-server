@@ -17,8 +17,11 @@ pub(super) struct InstalledBankLookup {
     pub(super) error: Option<String>,
 }
 
-/// Bank directories (canonical) and notices for registered bank files that are gone.
-pub(super) fn installed_bank_roots(products: &[AriaProduct]) -> (Vec<PathBuf>, Vec<String>) {
+/// Bank directories (canonical) with the registered product name, and notices for registered
+/// bank files that are gone.
+pub(super) fn installed_bank_roots(
+    products: &[AriaProduct],
+) -> (Vec<(String, PathBuf)>, Vec<String>) {
     let mut roots = Vec::new();
     let mut notices = Vec::new();
     for product in products {
@@ -29,7 +32,7 @@ pub(super) fn installed_bank_roots(products: &[AriaProduct]) -> (Vec<PathBuf>, V
                 .flatten()
                 .and_then(|dir| crate::lexical_absolute(dir).ok());
             match root {
-                Some(root) => roots.push(root),
+                Some(root) => roots.push((product.product.clone(), root)),
                 None => notices.push(format!(
                     "ARIA installed bank '{}' の bank_path が無い '{}'; 再インストールすると一覧に出る",
                     product.product,

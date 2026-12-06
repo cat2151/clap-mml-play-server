@@ -108,7 +108,7 @@ fn installed_roots_come_from_the_registry() {
 
     let resolution = resolve_installed_catalog(&plugin);
     let dirs = resolution
-        .dirs
+        .dirs()
         .iter()
         .map(|dir| canonical_key(Path::new(dir)))
         .collect::<Vec<_>>();
@@ -128,7 +128,7 @@ fn installed_roots_come_from_the_registry() {
     );
 
     let roots = resolve_roots(RegistrySources::read(Path::new(&plugin).exists()));
-    assert_eq!(roots.dirs, resolution.dirs);
+    assert_eq!(roots.dirs(), resolution.dirs());
 }
 
 fn resolve_installed_catalog(plugin: &str) -> SforzandoCatalog {

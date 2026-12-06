@@ -13,6 +13,7 @@ mod excluded;
 mod installed_bank;
 mod manifest;
 mod note_assignments;
+mod roots;
 mod sample_weight;
 mod sfz_regions;
 mod unplayable;
@@ -26,6 +27,8 @@ pub use drum_kit::sfz_is_drum_kit;
 pub use note_assignments::{sfz_note_assignments, sfz_one_shot_notes};
 pub use sample_weight::{sfz_sample_weight, SfzSampleWeight};
 pub use sfz_regions::sfz_files_without_cc1;
+
+use roots::{catalog_roots, CatalogRoots};
 
 /// A program that ARIA can resolve from a canonical SFZ path.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -101,14 +104,35 @@ pub fn resolve_sforzando_program(path: &Path) -> anyhow::Result<SforzandoProgram
 /// Scan roots and loadable programs resolved from ARIA's registry.
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct SforzandoCatalog {
-    /// Existing, canonical scan roots.
-    pub dirs: Vec<String>,
+    /// Existing, canonical scan roots, sorted by `dir`.
+    pub roots: Vec<SforzandoRoot>,
     /// Loadable `.sfz` / `.ariax` files. `None` when only the roots were resolved.
     pub resolved_patches: Option<Vec<PathBuf>>,
     /// No usable program source could be resolved.
     pub source_error: Option<String>,
     /// Partial failures and excluded-file counts. Usable programs remain available.
     pub notices: Vec<String>,
+}
+
+impl SforzandoCatalog {
+    pub fn dirs(&self) -> Vec<String> {
+        self.roots.iter().map(|root| root.dir.clone()).collect()
+    }
+}
+
+/// The label that names the ARIA user bank (`user_files_dir`) in a display, whatever the folder is
+/// called. Saved displays already start with it, because the folder was named `sfz`.
+pub const USER_BANK_LABEL: &str = "sfz";
+
+/// One scan root and the label that stands for it in a display.
+///
+/// The label comes from what ARIA registered, not from the folder name, so a library moved to a
+/// folder of another name on another PC keeps its displays: the user bank is [`USER_BANK_LABEL`]
+/// and an installed bank is its registered product name.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct SforzandoRoot {
+    pub label: String,
+    pub dir: String,
 }
 
 /// What ARIA has registered. Empty when the plugin itself is absent.
@@ -165,6 +189,7 @@ fn resolve_catalog_and_unplayable(
 ) -> (SforzandoCatalog, unplayable::UnplayableParts) {
     let CatalogRoots {
         roots,
+        labeled,
         mut notices,
         user_lookup,
     } = catalog_roots(sources);
@@ -249,7 +274,7 @@ fn resolve_catalog_and_unplayable(
 
     (
         SforzandoCatalog {
-            dirs: root_strings(roots),
+            roots: labeled,
             resolved_patches: Some(resolved_patches),
             source_error,
             notices,
@@ -260,57 +285,18 @@ fn resolve_catalog_and_unplayable(
 
 /// Realtime startup fallback: resolve roots and diagnostics without walking SFZ files.
 pub fn resolve_roots(sources: RegistrySources) -> SforzandoCatalog {
-    let CatalogRoots { roots, notices, .. } = catalog_roots(sources);
-    let dirs = root_strings(roots);
-    let source_error = dirs
+    let CatalogRoots {
+        labeled, notices, ..
+    } = catalog_roots(sources);
+    let source_error = labeled
         .is_empty()
         .then(|| "ARIA program sourceのrootを1件も解決できない".to_string());
     SforzandoCatalog {
-        dirs,
+        roots: labeled,
         resolved_patches: None,
         source_error,
         notices,
     }
-}
-
-struct CatalogRoots {
-    roots: Vec<PathBuf>,
-    notices: Vec<String>,
-    user_lookup: user_bank::UserBankLookup,
-}
-
-fn catalog_roots(sources: RegistrySources) -> CatalogRoots {
-    let RegistrySources {
-        user: user_lookup,
-        installed,
-    } = sources;
-    let (mut roots, mut notices) = installed_bank::installed_bank_roots(&installed.products);
-    if let Some(error) = installed.error.as_ref() {
-        notices.push(format!("ARIA installed bank: {error}"));
-    }
-    if let Some(error) = user_lookup.error.as_ref() {
-        notices.push(format!("ARIA user bank: {error}"));
-    }
-    if let Some(source) = user_lookup.source.as_ref() {
-        roots.push(source.root.clone());
-    }
-    roots.sort_by_key(|root| canonical_key(root));
-    roots.dedup_by(|left, right| canonical_key(left) == canonical_key(right));
-    CatalogRoots {
-        roots,
-        notices,
-        user_lookup,
-    }
-}
-
-fn root_strings(roots: Vec<PathBuf>) -> Vec<String> {
-    let mut dirs = roots
-        .into_iter()
-        .map(|root| root.to_string_lossy().into_owned())
-        .collect::<Vec<_>>();
-    dirs.sort();
-    dirs.dedup_by(|left, right| canonical_key(Path::new(left)) == canonical_key(Path::new(right)));
-    dirs
 }
 
 fn insert_program(

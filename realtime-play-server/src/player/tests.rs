@@ -83,7 +83,10 @@ fn resolve_live_patch_resolves_sforzando_patch_under_its_own_root() {
         patch_form: cmrt_server_config::PatchForm::Sfz,
         patch_tag: "",
         core_cfg: cmrt_core::CoreConfig {
-            patch_base: cmrt_core::PatchBase::per_root(&[table_warp.to_string(), sfz.to_string()]),
+            patch_base: cmrt_core::PatchBase::per_root(vec![
+                cmrt_server_config::PatchRoot::named_by_folder(table_warp),
+                cmrt_server_config::PatchRoot::named_by_folder(sfz),
+            ]),
             ..Default::default()
         },
     };

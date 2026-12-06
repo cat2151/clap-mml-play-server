@@ -61,14 +61,22 @@ notice は出さない（user の側で直すものではない）。
 
 音色置き場（user bank、installed bank ごとのディレクトリ）は registry から互いに独立に決まり、別ドライブにも
 置かれる。共通の親は偶然の産物で、無いこともある。そこで Sforzando だけ基点を置き場ごとに持つ
-（`PatchBase::PerRoot`）。相対 path は各置き場の**親**からの相対で、先頭要素が置き場のフォルダ名になる
-（例 `sfz/...`、`Free Sounds/Programs/...`、`TableWarp2/...`）。解決は先頭要素とフォルダ名が一致する置き場を選ぶ。
+（`PatchBase::PerRoot`）。相対 path は先頭要素が置き場のラベルで、残りが置き場からの相対
+（例 `sfz/...`、`Free Sounds/Programs/...`、`TableWarp2/...`）。解決は先頭要素とラベルが一致する置き場を選ぶ。
+
+- ラベルは ARIA の登録から決める。user bank（`user_files_dir`）は `sfz`、installed bank は `Aria\Products` の製品名
+- 理由: 同じライブラリを別の PC へ移したとき、`user_files_dir` や installer の置き先のフォルダ名が違うだけで
+  display が変わると、保存済み MML と計測値の照合が外れる（決定者: user）。既存の display の先頭は実機のフォルダ名と
+  同じ文字列なので、ラベル化しても display は変わらない
+- 却下: 置き場の種類＋ARIA の bank 識別子で新しい音色 ID を作る案。display の形式が変わり、保存済み MML・セッション・
+  計測値の移行が要る
+- realtime 起動時はレジストリから引いた現在の root のラベルを使い、source cache（`sources.json`）からは notices だけを使う
 
 - 一致しない先頭要素は解決せず入力のまま返し、load で失敗させる。共通の親を基点にしていた頃の形
   （例 `Plogue/Free Sounds/...`）への fallback は持たない
 - 却下: 全置き場の共通の親を基点にする案。置き場が別ドライブにあると基点が無くなり、同じドライブでも
   置き場の追加・移動で全 path の形が変わる
-- 同じフォルダ名の置き場が 2 つあると、先に並ぶ方にしか解決できない
+- ラベルが重複した置き場（1 製品に別ディレクトリの bank が複数ある等）は、後から来た方をフォルダ名で表示し、notice を出す
 
 ## state format と template
 

@@ -9,7 +9,12 @@ pub(super) fn roots(bundle: &str) -> crate::PatchCatalogResolution {
     }
     let mut bases = dirs;
     bases.push(bundle.into());
-    resolution.base = crate::PatchBase::per_root(&bases);
+    resolution.base = crate::PatchBase::per_root(
+        bases
+            .iter()
+            .map(|dir| crate::PatchRoot::named_by_folder(dir))
+            .collect(),
+    );
     resolution
 }
 

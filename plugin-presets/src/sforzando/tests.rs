@@ -101,7 +101,7 @@ fn manifest_catalog_lists_only_declared_existing_sfz() {
     let paths = resolution.resolved_patches.as_ref().unwrap();
     assert_eq!(*paths, vec![crate::lexical_absolute(good).unwrap()]);
     assert_eq!(
-        resolution.dirs,
+        resolution.dirs(),
         vec![crate::lexical_absolute(&root.0)
             .unwrap()
             .to_string_lossy()
@@ -115,7 +115,7 @@ fn manifest_catalog_lists_only_declared_existing_sfz() {
 fn product_without_banks_is_ignored_silently() {
     let resolution = installed_only(vec![installed("sforzando", &[])]);
 
-    assert!(resolution.dirs.is_empty());
+    assert!(resolution.dirs().is_empty());
     assert!(resolution.notices.is_empty(), "{:?}", resolution.notices);
 }
 
@@ -129,7 +129,7 @@ fn registered_bank_path_that_is_gone_becomes_a_notice() {
         std::slice::from_ref(&bank_path),
     )]);
 
-    assert!(resolution.dirs.is_empty());
+    assert!(resolution.dirs().is_empty());
     assert_eq!(resolution.notices.len(), 1, "{:?}", resolution.notices);
     let notice = &resolution.notices[0];
     assert!(notice.contains("Gone Product"), "{notice}");
@@ -163,7 +163,14 @@ fn user_bank_and_installed_bank_roots_are_both_scanned() {
         vec![installed("Synth", &[bank_path])],
     ));
 
-    assert_eq!(resolution.dirs.len(), 2, "{:?}", resolution.dirs);
+    assert_eq!(resolution.dirs().len(), 2, "{:?}", resolution.dirs());
+    let mut labels = resolution
+        .roots
+        .iter()
+        .map(|root| root.label.as_str())
+        .collect::<Vec<_>>();
+    labels.sort();
+    assert_eq!(labels, ["Synth", USER_BANK_LABEL]);
     let mut expected = vec![
         crate::lexical_absolute(user_sfz).unwrap(),
         crate::lexical_absolute(bank_sfz).unwrap(),
@@ -332,3 +339,33 @@ mod ariax;
 mod missing_samples;
 
 mod included_parts;
+
+#[test]
+fn installed_banks_sharing_a_label_fall_back_to_their_folder_names() {
+    let first = TempRoot::new("label_first");
+    let second = TempRoot::new("label_second");
+    let mut bank_paths = Vec::new();
+    for root in [&first, &second] {
+        let bank_path = root.0.join("Same.bank.xml");
+        write(&bank_path, manifest("3200", "1000", &[]).as_bytes());
+        bank_paths.push(bank_path);
+    }
+
+    let resolution = installed_only(vec![installed("Same", &bank_paths)]);
+
+    let labels = resolution
+        .roots
+        .iter()
+        .map(|root| root.label.clone())
+        .collect::<Vec<_>>();
+    assert_eq!(labels.len(), 2, "{labels:?}");
+    assert!(labels.contains(&"Same".to_string()), "{labels:?}");
+    assert!(
+        resolution
+            .notices
+            .iter()
+            .any(|notice| notice.contains("ラベル 'Same' が重複")),
+        "{:?}",
+        resolution.notices
+    );
+}

@@ -89,8 +89,8 @@ const SURGE_BUNDLED_THIRD_PARTY_AUTHORS: &[&str] = &[
 /// TONE3000 の installer が置く dir（preset 置き場からの相対）。
 const TONE3000_BUNDLED_TOP: &str = "Factory";
 
-/// Sforzando の置き場のうち、中の 1 段目が library になる dir。
-const SFZ_LIBRARIES_DIR: &str = "sfz";
+/// Sforzando の置き場のうち、中の 1 段目が library になる置き場（user bank）のラベル。
+const SFZ_LIBRARIES_DIR: &str = plugin_presets::sforzando::USER_BANK_LABEL;
 
 /// Vaporizer2 3.5.0 の repo `VASTvaporizer/Presets/` 直下の file 名（1 行 1 件）。
 const VAPORIZER2_BUNDLED_LIST: &str = include_str!("preset_origin/vaporizer2_bundled.txt");

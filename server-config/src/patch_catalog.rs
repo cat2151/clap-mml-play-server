@@ -8,7 +8,7 @@ use std::sync::{Mutex, OnceLock};
 
 use plugin_presets::sforzando::{self, SforzandoCatalog};
 
-use crate::{configured_patch_dirs, patch_form_of, PatchBase, PatchForm};
+use crate::{configured_patch_dirs, patch_form_of, PatchBase, PatchForm, PatchRoot};
 
 /// Plugin-neutral result consumed by catalog clients.
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
@@ -24,8 +24,8 @@ pub struct PatchCatalogResolution {
     /// Partial failures and excluded-file counts. Usable programs remain available.
     pub notices: Vec<String>,
     /// Converts between display strings and absolute paths for `dirs`.
-    /// Sforzando keeps one base per root because its roots are placed independently;
-    /// other plugins share the common parent of `dirs`.
+    /// Sforzando keeps one base per root, labeled from ARIA's registry, because its roots are
+    /// placed independently; other plugins share the common parent of `dirs`.
     pub base: PatchBase,
 }
 
@@ -42,7 +42,7 @@ pub fn resolve_patch_catalog(
         return crate::apricot_catalog::resolve(plugin_path);
     }
     if patch_form_of(plugin_id, plugin_path) == PatchForm::Sfz {
-        return with_per_root_base(cached_sforzando_catalog(plugin_path));
+        return cached_sforzando_catalog(plugin_path);
     }
     if plugin_presets::obxf::is_obxf(plugin_id, plugin_path) {
         return resolve_obxf_directories(configured);
@@ -67,12 +67,10 @@ pub fn resolve_patch_catalog_roots(
         return resolve_obxf_directories(configured);
     }
     if patch_form_of(plugin_id, plugin_path) == PatchForm::Sfz {
-        return with_per_root_base(
-            sforzando::resolve_roots(sforzando::RegistrySources::read(
-                Path::new(plugin_path).exists(),
-            ))
-            .into(),
-        );
+        return sforzando::resolve_roots(sforzando::RegistrySources::read(
+            Path::new(plugin_path).exists(),
+        ))
+        .into();
     }
     resolve_plain_directories(configured)
 }
@@ -88,24 +86,30 @@ fn resolve_obxf_directories(configured: Option<&[String]>) -> PatchCatalogResolu
 impl From<SforzandoCatalog> for PatchCatalogResolution {
     fn from(catalog: SforzandoCatalog) -> Self {
         let SforzandoCatalog {
-            dirs,
+            roots,
             resolved_patches,
             source_error,
             notices,
         } = catalog;
+        let dirs = roots.iter().map(|root| root.dir.clone()).collect();
+        let base = PatchBase::per_root(
+            roots
+                .into_iter()
+                .map(|root| PatchRoot {
+                    label: root.label,
+                    dir: root.dir,
+                })
+                .collect(),
+        );
         Self {
             dirs,
             resolved_patches,
             source_error,
             notices,
+            base,
             ..Self::default()
         }
     }
-}
-
-fn with_per_root_base(mut resolution: PatchCatalogResolution) -> PatchCatalogResolution {
-    resolution.base = PatchBase::per_root(&resolution.dirs);
-    resolution
 }
 
 /// Sforzando ignores `configured`: its roots come only from ARIA's registry.

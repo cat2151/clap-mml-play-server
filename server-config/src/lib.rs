@@ -28,7 +28,7 @@ pub use effect_defaults::{
     default_surge_fx_preset_root, default_tone3000_plugin_path, default_tone3000_preset_root,
     default_voyage_voyage_plugin_path, default_voyage_voyage_preset_root,
 };
-pub use patch_base::PatchBase;
+pub use patch_base::{PatchBase, PatchRoot};
 pub use patch_catalog::{
     resolve_patch_catalog, resolve_patch_catalog_roots, PatchCatalogResolution,
 };
