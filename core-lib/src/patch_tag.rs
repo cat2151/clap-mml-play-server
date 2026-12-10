@@ -40,6 +40,7 @@ const DEFAULT_OWNERS: &[PatchTagRow] = &[
     row(PatchForm::H2p, "TyrellN6"),
     row(PatchForm::Jc303Preset, "JC303"),
     row(PatchForm::ApricotPreset, "Apricot"),
+    row(PatchForm::NinerPreset, "Niner"),
     row(PatchForm::CacheWav, "cache-player"),
 ];
 
@@ -262,6 +263,8 @@ pub(crate) fn patch_form_of_path(patch: &str) -> Option<PatchForm> {
         .is_some_and(|e| e.eq_ignore_ascii_case("synthpatch"))
     {
         PatchForm::ApricotPreset
+    } else if plugin_presets::niner::is_niner_preset_path(patch) {
+        PatchForm::NinerPreset
     } else if is_cartridge_patch_path(patch) {
         PatchForm::Cartridge
     } else if is_sforzando_patch_path(patch) {

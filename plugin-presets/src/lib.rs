@@ -4,6 +4,7 @@
 //! CLAP で実際に送る層は持たない（`clack` に依存しないため）。
 //! 背景は `docs/adr/0006-no-generic-clap-preset-api.md`。
 
+pub mod airwindows_consolidated;
 pub mod apricot;
 pub mod dexed;
 pub mod dragonfly;
@@ -13,6 +14,7 @@ pub mod floe;
 pub mod jc303;
 pub mod juce_value_tree;
 mod lexical_path;
+pub mod niner;
 pub mod obxf;
 pub mod patch_list;
 pub mod sforzando;

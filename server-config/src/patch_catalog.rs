@@ -41,6 +41,9 @@ pub fn resolve_patch_catalog(
     if plugin_presets::apricot::is_apricot(plugin_id, plugin_path) {
         return crate::apricot_catalog::resolve(plugin_path);
     }
+    if plugin_presets::niner::is_niner(plugin_id, plugin_path) {
+        return crate::niner_catalog::resolve(plugin_path);
+    }
     if patch_form_of(plugin_id, plugin_path) == PatchForm::Sfz {
         return cached_sforzando_catalog(plugin_path);
     }
@@ -62,6 +65,9 @@ pub fn resolve_patch_catalog_roots(
 ) -> PatchCatalogResolution {
     if plugin_presets::apricot::is_apricot(plugin_id, plugin_path) {
         return crate::apricot_catalog::roots(plugin_path);
+    }
+    if plugin_presets::niner::is_niner(plugin_id, plugin_path) {
+        return crate::niner_catalog::roots(plugin_path);
     }
     if plugin_presets::obxf::is_obxf(plugin_id, plugin_path) {
         return resolve_obxf_directories(configured);

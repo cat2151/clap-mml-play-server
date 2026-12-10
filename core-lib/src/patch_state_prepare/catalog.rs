@@ -6,7 +6,7 @@ use crate::{
     DEXED_PLUGIN_ID, FLOE_PLUGIN_ID, SFORZANDO_PLUGIN_ID, SIX_SINES_PLUGIN_ID, SURGE_XT_PLUGIN_ID,
     TYRELLN6_PLUGIN_ID, VAPORIZER2_PLUGIN_ID, ZEBRALETTE3_PLUGIN_ID,
 };
-use cmrt_server_config::{APRICOT_PLUGIN_ID, JC303_PLUGIN_ID, OBXF_PLUGIN_ID};
+use cmrt_server_config::{APRICOT_PLUGIN_ID, JC303_PLUGIN_ID, NINER_PLUGIN_ID, OBXF_PLUGIN_ID};
 
 pub fn supports_catalog_clap_plugin(id: &str) -> bool {
     matches!(
@@ -22,6 +22,7 @@ pub fn supports_catalog_clap_plugin(id: &str) -> bool {
             | JC303_PLUGIN_ID
             | OBXF_PLUGIN_ID
             | APRICOT_PLUGIN_ID
+            | NINER_PLUGIN_ID
     )
 }
 
@@ -45,6 +46,9 @@ pub fn prepare_catalog_clap_patch_state(
             | APRICOT_PLUGIN_ID
     ) {
         return prepare_native_clap_patch_state(id, bundle, patch);
+    }
+    if id == NINER_PLUGIN_ID {
+        return prepare_niner_state(bundle, patch);
     }
     let extension = match id {
         OBXF_PLUGIN_ID => "fxp",
@@ -105,6 +109,38 @@ pub fn prepare_catalog_clap_patch_state(
         crate::parse_vvp_header(&bytes).map_err(|e| invalid(format!("{e:#}")))?;
         Ok(crate::vvp_state_blob(&bytes))
     }
+}
+
+/// Niner needs no native instance: the factory preset is read from the bundle itself. Loading and
+/// dropping a Niner entry here would also unload a DLL whose per-instance thread outlives it.
+fn prepare_niner_state(bundle: &Path, patch: &Path) -> Result<Vec<u8>, PatchStateError> {
+    let invalid = |reason: String| PatchStateError::InvalidData {
+        path: patch.into(),
+        reason,
+    };
+    for path in [bundle, patch] {
+        if !path.is_absolute() {
+            return Err(PatchStateError::InvalidPath {
+                path: path.into(),
+                reason: "an absolute path is required".into(),
+            });
+        }
+    }
+    let Some((source_bundle, _)) = plugin_presets::niner::factory_preset_of(patch) else {
+        return Err(PatchStateError::UnsupportedFormat {
+            path: patch.into(),
+            reason: format!("{NINER_PLUGIN_ID} requires <bundle>.clap/<name>.niner"),
+        });
+    };
+    if !crate::path_identity::same_path(
+        source_bundle.to_str().unwrap_or_default(),
+        bundle.to_str().unwrap_or_default(),
+    ) {
+        return Err(invalid(
+            "Niner factory reference belongs to another bundle".into(),
+        ));
+    }
+    plugin_presets::niner::factory_state_blob(patch).map_err(|e| invalid(format!("{e:#}")))
 }
 
 /// Plugins write control characters such as `&#29;` (JUCE does) that XML 1.0

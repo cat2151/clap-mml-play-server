@@ -51,6 +51,8 @@ pub mod voicing;
 mod workspace_update;
 
 #[cfg(feature = "host")]
+pub use plugin_presets::airwindows_consolidated as airwindows_consolidated_preset;
+#[cfg(feature = "host")]
 pub use plugin_presets::dexed as dx7;
 #[cfg(feature = "host")]
 pub use plugin_presets::dragonfly as dragonfly_preset;

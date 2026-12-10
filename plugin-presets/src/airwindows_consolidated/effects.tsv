@@ -1,0 +1,514 @@
+ADClip7	Clipping	0.0,0.5,0.5,0.0
+ADClip8	Clipping	0.0,0.883,0.0
+ADClip9	Clipping	0.0,0.0,0.7,0.75,0.0
+ADT	Ambience	0.5,0.5,0.5,0.5,0.5,0.5
+AQuickVoiceClip	Clipping	0.42
+Acceleration	Brightness	0.32,1.0
+Acceleration2	Brightness	0.32,1.0
+Air	Brightness	0.5,0.5,0.5,0.0,1.0,1.0
+Air2	Brightness	0.5,0.5,0.5,0.0,1.0
+Air3	Brightness	0.5,0.5
+Air4	Brightness	0.5,0.5,0.52,0.0
+AngleEQ	Filter	0.5,0.4,0.5,0.8,0.8,0.2,0.2,1.0
+AngleFilter	Filter	0.5,0.5,0.0,0.5
+Apicolypse	Tone Color	0.7,0.3333333,0.3333333,1.0
+AtmosphereBuss	Consoles	1.0
+AtmosphereChannel	Consoles	1.0
+Aura	Effects	0.5,1.0
+AutoPan	Stereo	0.1,0.5,0.0,1.0
+AverMatrix	Filter	0.0,0.0,1.0
+Average	Filter	0.0,1.0
+Balanced	Utility	0.0
+BassAmp	Amp Sims	0.75,0.0,0.75,0.0
+BassDrive	Amp Sims	0.5,0.5,0.5,0.5,0.5
+BassKit	Bass	0.5,0.5,0.5,0.5
+Baxandall	Filter	0.5,0.5,0.5
+Baxandall2	Filter	0.5,0.5
+Baxandall3	Filter	0.5,0.5,0.5
+Beam	Dithers	1.0,0.5,0.0
+BezEQ	Filter	0.5,0.618,0.5,0.382,0.5
+BezEQ2	Filter	0.5,0.75,0.5,0.25,0.5
+BezEQ3	Filter	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+BezEQ4	Filter	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+BeziComp	Dynamics	0.5,0.5,0.5
+BigAmp	Amp Sims	0.5,0.5,0.8,1.0
+Biquad	Biquads	1.0,0.5,0.5,1.0
+Biquad2	Biquads	1.0,0.5,0.5,1.0,1.0
+BiquadDouble	Biquads	1.0,0.5,0.5,1.0
+BiquadHiLo	Biquads	0.0,0.0
+BiquadNonLin	Biquads	0.0,0.5,0.7071,0.0,1.0
+BiquadOneHalf	Biquads	0.0,0.0,0.0,0.0
+BiquadPlus	Biquads	1.0,0.5,0.5,1.0
+BiquadStack	Biquads	0.5,0.5,0.5
+BiquadTriple	Biquads	1.0,0.5,0.5,1.0
+BitDualPan	Utility	0.5,0.0,0.5,1.0
+BitGlitter	Lo-Fi	0.5,0.0,0.5,1.0
+BitShiftGain	Utility	0.5
+BitShiftPan	Utility	0.5,0.5
+Bite	Lo-Fi	0.5,1.0
+BlockParty	Dynamics	0.0,1.0
+BrassRider	Dynamics	0.0,0.0
+BrightAmbience	Ambience	0.0,0.0,0.0
+BrightAmbience2	Ambience	0.2,0.2,0.0,0.5
+BrightAmbience3	Ambience	1.0,0.0,0.0,1.0
+BuildATPDF	Dithers	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+BussColors4	Tone Color	0.0,0.5,0.5,1.0
+ButterComp	Dynamics	0.0,1.0
+ButterComp2	Dynamics	0.0,0.5,1.0
+C5RawBuss	Consoles	0.0
+C5RawChannel	Consoles	0.0
+CStrip2	Filter	0.5,0.5,0.5,0.5,0.5,1.0,0.0,0.0,0.0,0.33
+Cabs	Amp Sims	0.0,0.66,0.33,0.66,0.33,0.5
+Cabs2	Amp Sims	1.0,0.0
+Calibre	Tone Color	0.74,0.3333333,0.3333333,1.0
+Cans	Utility	0.5,0.5,0.5,0.5,0.5
+CansAW	Utility	0.2
+Capacitor	Filter	1.0,0.0,1.0
+Capacitor2	Filter	1.0,0.0,0.0,1.0
+Chamber	Reverb	0.35,0.35,0.35,0.35,0.35
+Chamber2	Reverb	0.34,0.31,0.28,0.25
+Channel4	Tone Color	0.0,0.0
+Channel5	Tone Color	0.0,0.0,1.0
+Channel6	Tone Color	0.0,0.0,1.0
+Channel7	Tone Color	0.0,0.0,1.0
+Channel8	Tone Color	0.0,0.0,1.0
+Channel9	Tone Color	0.0,0.0,1.0
+ChannelX	Tone Color	0.0,0.0,1.0
+ChimeyDeluxe	Amp Sims	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+ChimeyGuitar	Amp Sims	0.5,0.8,0.7,0.5,0.7,0.4,0.8,0.4,0.3,1.0
+ChimeyGuitar2	Amp Sims	0.6,0.8,0.7,0.5,0.7,0.4,0.8,0.4,0.8,0.8
+Chorus	Ambience	0.5,0.5,0.5
+ChorusEnsemble	Ambience	0.5,0.5,0.8
+ChromeOxide	Lo-Fi	0.5,0.5
+Cider	Tone Color	0.7,0.3333333,0.3333333,1.0
+ClearCoat	Ambience	0.5,1.0
+ClipOnly2	Clipping	
+ClipOnly3	Clipping	
+ClipSoftly	Clipping	
+CloudCoat	Effects	0.5,0.5,1.0
+Coils	Subtlety	0.0,0.5,1.0
+Coils2	Subtlety	0.0,0.0,1.0
+Cojones	Lo-Fi	0.5,0.5,0.5,1.0,1.0
+Compresaturator	Dynamics	0.5,0.5,0.5,1.0,1.0
+Console0Buss	Consoles	0.5,0.5
+Console0Channel	Consoles	0.5,0.5
+Console4Buss	Consoles	1.0
+Console4Channel	Consoles	1.0
+Console5Buss	Consoles	1.0
+Console5Channel	Consoles	1.0
+Console5DarkCh	Consoles	1.0
+Console6Buss	Consoles	1.0
+Console6Channel	Consoles	1.0
+Console7Buss	Consoles	1.0
+Console7Cascade	Consoles	0.39
+Console7Channel	Consoles	0.772
+Console7Crunch	Consoles	0.39
+Console8BussHype	Consoles	
+Console8BussIn	Consoles	
+Console8BussOut	Consoles	0.5
+Console8ChannelHype	Consoles	
+Console8ChannelIn	Consoles	
+Console8ChannelOut	Consoles	0.5
+Console8LiteBuss	Consoles	0.5
+Console8LiteChannel	Consoles	0.5
+Console8SubHype	Consoles	
+Console8SubIn	Consoles	
+Console8SubOut	Consoles	0.5
+Console9Buss	Consoles	0.5,0.5
+Console9Channel	Consoles	0.5,0.5
+ConsoleLABuss	Consoles	1.0
+ConsoleLAChannel	Consoles	0.5,0.5,0.5,0.5,0.5
+ConsoleMCBuss	Consoles	1.0
+ConsoleMCChannel	Consoles	0.5,0.25,0.0,0.5,0.5,0.5
+ConsoleMDBuss	Consoles	1.0
+ConsoleMDChannel	Consoles	0.5,0.25,0.0,0.5,0.5,0.5
+ContentHideD	Utility	
+CreamCoat	Reverb	0.5,0.5,1.0,0.0,0.25
+Creature	Saturation	0.26,0.26,1.0
+CrickBass	Amp Sims	0.5,0.5
+CrunchCoat	Reverb	0.5,0.0,1.0,1.0
+CrunchyGrooveWear	Lo-Fi	0.064,1.0
+Crystal	Tone Color	0.7,1.0,0.333,1.0
+DCVoltage	Utility	0.5
+Dark	Dithers	1.0,0.0
+DarkNoise	Noise	0.5,1.0,1.0,1.0
+Dattorro	Filter	0.5,0.5,1.0
+DeBess	Brightness	0.0,0.5,0.5,0.5,0.0
+DeBez	Lo-Fi	0.5,0.5,1.0
+DeCrackle	Utility	0.5,0.5,0.5,0.5,1.0
+DeEss	Brightness	0.0,0.5,0.5
+DeHiss	Brightness	0.0,1.0
+DeNoise	Noise	0.0,0.0,0.0,0.0,0.0,0.0,0.25,1.0
+DeRez	Lo-Fi	1.0,1.0
+DeRez2	Lo-Fi	1.0,1.0,1.0,1.0
+DeRez3	Lo-Fi	1.0,1.0,1.0
+DeRez4	Lo-Fi	0.618,0.618,0.382,1.0
+DeRez5	Lo-Fi	1.0,1.0,0.0,1.0,0.0,1.0
+Deckwrecka	Lo-Fi	0.0
+Density	Distortion	0.2,0.0,1.0,1.0
+Density2	Distortion	0.2,0.0,1.0,1.0
+Density3	Distortion	0.0,0.0,1.0,1.0
+Desk	Subtlety	
+Desk4	Saturation	0.27,0.18,0.26,0.54,0.84,1.0
+DigitalBlack	Dynamics	0.0,1.0
+Dirt	Distortion	0.1,1.0,0.0,1.0,1.0
+Discontapeity	Subtlety	0.0
+Discontinuity	Subtlety	0.5
+Disintegrate	Effects	0.5,0.5,0.2,0.5,1.0
+Distance	Filter	0.0,1.0
+Distance2	Filter	0.85,0.618,0.618
+Distance3	Filter	0.5,0.5,1.0
+Distortion	Distortion	0.5,0.5,0.5,1.0
+DitherFloat	Dithers	0.0,1.0
+DitherMeDiskers	Dithers	
+DitherMeTimbers	Dithers	
+Ditherbox	Dithers	0.86
+Donut	Filter	0.5,0.5,1.0,0.5,0.0,0.5,1.0
+DoublePaul	Dithers	
+Doublelay	Ambience	0.2,0.1,0.2,0.0,0.6
+Drive	Distortion	0.0,0.0,1.0,1.0
+DrumSlam	Dynamics	0.0,1.0,1.0
+DubCenter	Bass	0.9,0.5,0.74,1.0,0.95,0.5,0.2,0.2,0.5,1.0
+DubPlate	Utility	
+DubPlate2	Utility	0.5,0.5,0.5
+DubSub	Bass	0.9,0.5,0.74,1.0,0.95,0.5,0.2,0.2,0.5,1.0
+DubSub2	Bass	0.5,0.5,0.5
+Dubly	Effects	0.5,1.0
+Dubly2	Effects	0.5,0.5,0.0,0.5,0.5,0.0,1.0
+Dubly3	Effects	0.5,0.5,0.5,0.5
+DustBunny	Lo-Fi	0.0
+Dynamics	Dynamics	0.0,0.5,0.0,1.0
+Dynamics2	Dynamics	1.0,0.5,0.5,0.0
+Dynamics3	Dynamics	1.0,0.382,0.618,1.0
+Dyno	Saturation	0.5
+EQ	Filter	0.5,0.5,0.5,1.0,0.4,0.4,0.0,0.5
+Echojam	Ambience	0.5,0.5,0.5,0.5
+EdIsDim	Utility	0.5
+Edge	Distortion	0.1,1.0,0.0,1.0,1.0
+Elation	Tone Color	1.0,0.3333333,0.3333333,1.0
+ElectroHat	Noise	0.0,0.5,1.0,0.1,1.0
+Elliptical	Bass	0.5,0.5
+Energy	Effects	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,1.0
+Energy2	Effects	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,1.0
+Ensemble	Ambience	0.5,0.0,1.0,1.0
+EveryConsole	Consoles	0.0,0.5,0.5
+EverySlew	Brightness	0.0,1.0,0.16,1.0
+EveryTrim	Utility	0.5,0.5,0.5,0.5,0.5
+Exciter	Effects	0.6,0.0
+Facet	Effects	1.0
+FastDistance	Filter	0.0
+FatEQ	Filter	0.5,0.5,0.5,0.5,1.0
+FathomFive	Bass	1.0,0.0,0.5,1.0
+FinalClip	Clipping	
+FireAmp	Amp Sims	0.5,0.5,0.8,1.0
+Flipity	Utility	0.0
+Floor	Bass	0.0,0.0,1.0
+Flutter	Lo-Fi	0.0
+Flutter2	Lo-Fi	0.5,0.5,1.0
+Focus	Saturation	0.0,0.5,0.5,1.0,1.0
+Fracture	Effects	0.25,0.5,1.0,1.0
+Fracture2	Effects	0.1,0.0,0.5,1.0,1.0
+FromTape	Tape	0.5,0.5,0.5,0.5,1.0
+Galactic	Reverb	0.5,0.5,0.5,1.0,1.0
+Galactic2	Reverb	0.5,0.5,0.5,1.0
+Galactic3	Reverb	0.5,0.5,0.5,1.0,1.0,1.0
+GalacticVibe	Effects	0.0,1.0
+Gatelope	Dynamics	0.0,1.0,0.5,0.0,1.0
+GlitchShifter	Effects	0.5,0.5,0.5,0.0,0.5
+GoldenSlew	Brightness	0.0
+Golem	Utility	0.5,0.5,0.0
+GrindAmp	Amp Sims	0.5,0.5,0.8,1.0
+Gringer	Effects	
+GrooveWear	Lo-Fi	0.064,1.0
+GuitarConditioner	Effects	
+HardVacuum	Distortion	0.0,0.0,0.0,1.0,1.0
+HermeTrim	Utility	0.5,0.5,0.5,0.5,0.5
+Hermepass	Bass	0.5,0.5
+HighGlossDither	Dithers	
+HighImpact	Distortion	0.0,0.0,0.0
+Highpass	Filter	0.0,0.5,1.0
+Highpass2	Filter	0.0,0.5,0.25,1.0
+HipCrush	Lo-Fi	0.5,0.0,0.5,0.5,0.0,0.5,0.5,0.0,0.5,1.0
+Holt	Filter	1.0,0.5,1.0,1.0,1.0
+Holt2	Filter	1.0,0.5,1.0,1.0,1.0
+Hombre	Ambience	0.421,0.5
+Huge	Saturation	0.2,0.2
+Hull	Filter	0.0,0.5
+Hull2	Filter	0.5,0.5,0.5
+Hype	Subtlety	
+Hypersoft	Saturation	0.5,0.5,0.5,0.5
+HypersonX	Brightness	0.5
+Hypersonic	Brightness	
+Infinity	Reverb	1.0,0.0,0.5,1.0
+Infinity2	Reverb	1.0,0.5,0.0,1.0,1.0,1.0
+Inflamer	Subtlety	0.5,0.5,1.0
+Infrasonic	Bass	
+Interstage	Subtlety	
+IronOxide5	Tape	0.5,0.562341325190349,0.562341325190349,0.5,0.5,0.5,1.0
+IronOxideClassic	Tape	0.5,0.562341325190349,0.5
+IronOxideClassic2	Tape	0.5,0.562341325190349,0.5
+Isolator	Filter	1.0,0.0,1.0
+Isolator2	Filter	1.0,0.0,0.0,1.0
+Isolator3	Filter	0.5,0.0
+Kalman	Filter	0.5,1.0
+LRConvolve	Utility	
+LRConvolve2	Utility	0.0
+LRConvolve3	Utility	0.0,0.0
+LRFlipTimer	Stereo	0.0
+LeadAmp	Amp Sims	0.5,0.5,0.8,1.0
+LeftoMono	Utility	
+LilAmp	Amp Sims	0.5,0.5,0.8,1.0
+Logical4	Dynamics	0.5,0.2,0.192020202020202,0.5,1.0
+Longhand	Saturation	0.445,1.0,1.0
+Loud	Distortion	0.0,1.0,1.0
+Lowpass	Filter	1.0,0.5,1.0
+Lowpass2	Filter	0.0,0.5,0.25,1.0
+Luxor	Tone Color	0.7,0.3333333,0.3333333,1.0
+MSFlipTimer	Stereo	0.0
+MV	Ambience	0.5,0.5,0.5,1.0,1.0
+MV2	Ambience	0.5,0.5,0.5,1.0,1.0
+MackEQ	Filter	0.1,0.5,0.5,1.0,1.0
+Mackity	Distortion	0.1,1.0
+Mastering	Subtlety	0.0,0.5,0.5,0.5,0.5,1.0
+Mastering2	Subtlety	0.0,0.0,0.5,0.5,0.5,0.5,1.0
+MatrixVerb	Reverb	1.0,0.0,0.0,0.0,0.5,0.5,1.0
+Melt	Ambience	0.25,0.75,1.0,1.0
+Meltdown	Dynamics	0.0
+MidAmp	Amp Sims	0.5,0.5,0.8,1.0
+MidSide	Utility	0.5
+MoNoam	Utility	0.0
+Mojo	Saturation	0.5
+Monitoring	Utility	0.0
+Monitoring2	Utility	0.0
+Monitoring3	Utility	0.0
+MultiBandDistortion	Distortion	0.5,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.75
+NCSeventeen	Saturation	0.0,1.0
+NaturalizeDither	Dithers	
+Neverland	Tone Color	0.74,0.3333333,0.3333333,1.0
+Nikola	Effects	0.0,1.0
+NodeDither	Dithers	0.04,0.0
+Noise	Noise	0.5,0.5,0.5,1.0,0.0,1.0
+NonlinearSpace	Reverb	0.3,0.5,0.5,0.5,0.5,1.0
+NotJustAnotherCD	Dithers	
+NotJustAnotherDither	Dithers	1.0,0.0
+OneCornerClip	Clipping	0.3333333333333333,0.966,0.966,0.618,1.0
+OrbitKick	Bass	0.5,0.5,0.5,0.5,0.5,1.0
+Overheads	Dynamics	0.0,0.5,1.0
+PDBuss	Consoles	1.0,1.0
+PDChannel	Consoles	1.0,1.0
+Pafnuty2	Effects	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+Parametric	Filter	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,1.0
+PaulDither	Dithers	1.0,0.0
+PaulWide	Dithers	1.0,0.0
+PeaksOnly	Utility	
+Pear	Filter	1.0,0.5,1.0
+Pear2	Filter	1.0,0.5,0.5,1.0
+PearEQ	Filter	0.5,0.5,0.5,0.5,0.5,0.5
+PearLiteEQ	Filter	0.5,0.5,0.5,0.5
+PhaseNudge	Subtlety	0.0,1.0
+PitchDelay	Ambience	1.0,0.0,0.5,0.0,0.5,1.0
+PitchNasty	Effects	0.0,0.0,0.25,0.0,1.0,1.0
+PlatinumSlew	Brightness	0.0
+PocketVerbs	Reverb	0.0,0.5,0.0,0.5
+Pockey	Lo-Fi	0.0,0.0,1.0
+Pockey2	Lo-Fi	0.0,0.66,1.0
+Podcast	Dynamics	0.5,1.0
+PodcastDeluxe	Dynamics	0.5
+Point	Dynamics	0.5,0.5,0.5
+PointyDeluxe	Amp Sims	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+PointyGuitar	Amp Sims	0.6,0.5,0.8,0.6,0.4,0.5,0.7,0.4,0.0,0.7
+Pop	Dynamics	0.3,1.0,1.0
+Pop2	Dynamics	0.5,0.5,0.5,0.5,1.0
+Pop3	Dynamics	1.0,0.5,0.5,0.5,0.0,0.5,0.5,0.5
+PowerSag	Effects	0.0,0.3
+PowerSag2	Effects	0.3,0.5
+Precious	Tone Color	0.7,0.3333333,0.3333333,1.0
+Preponderant	Effects	0.25,0.5,0.75,0.5,1.0
+Pressure4	Dynamics	0.0,0.2,1.0,1.0
+Pressure5	Dynamics	0.0,0.25,1.0,0.5,0.5,1.0
+Pressure6	Dynamics	0.0,1.0
+PrimeFIR	Filter	1.0,0.5,0.0
+PunchyDeluxe	Amp Sims	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+PunchyDeluxe2	Amp Sims	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+PurestAir	Brightness	0.5,0.0,1.0
+PurestConsole2Buss	Consoles	
+PurestConsole2Channel	Consoles	
+PurestConsole3Buss	Consoles	
+PurestConsole3Channel	Consoles	
+PurestConsoleBuss	Consoles	
+PurestConsoleChannel	Consoles	
+PurestDrive	Saturation	0.0
+PurestDualPan	Utility	0.5,0.0,0.5,1.0
+PurestEcho	Ambience	1.0,1.0,0.0,0.0,0.0
+PurestFade	Utility	0.5,1.0
+PurestGain	Utility	0.5,1.0
+PurestSaturation	Saturation	0.1,1.0
+PurestSquish	Dynamics	0.0,0.0,1.0,1.0
+PurestWarm	Subtlety	0.0
+PurestWarm2	Subtlety	0.0,0.0
+PurestWarm3	Subtlety	0.5
+Pyewacket	Dynamics	0.5,0.5,0.5
+RawGlitters	Dithers	1.0,0.0
+RawTimbers	Dithers	1.0,0.0
+Recurve	Dynamics	
+Remap	Subtlety	0.5,1.0,1.0
+ResEQ	Filter	0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+ResEQ2	Filter	0.5,0.0
+RetroBass	Filter	0.5
+Reverb	Reverb	0.5,0.5
+Righteous4	Saturation	0.0,0.0
+RightoMono	Utility	
+RingModulator	Effects	0.5,0.5,0.0,0.0
+SampleDelay	Ambience	0.0,0.0,0.0,1.0
+Shape	Subtlety	0.5,0.5
+ShortBuss	Effects	0.5,1.0
+SideDull	Stereo	0.0
+Sidepass	Stereo	0.0
+Silhouette	Noise	0.0
+Silken	Filter	0.0,0.5,0.5
+Sinew	Brightness	0.5
+SingleEndedTriode	Subtlety	0.0,0.0,0.0,0.0
+Slew	Brightness	0.0
+Slew2	Brightness	0.0
+Slew3	Brightness	0.0
+Slew4	Brightness	0.5
+SlewOnly	Utility	
+SlewSonic	Brightness	0.5,0.0
+Smooth	Brightness	0.0,1.0,1.0
+SmoothEQ	Filter	0.5,0.5,0.5,0.6,0.4
+SmoothEQ2	Filter	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+SmoothEQ3	Filter	0.5,0.5,0.5
+SoftClock	Utility	0.2,0.2,0.2,0.0,0.0,0.5,0.5,0.5
+SoftClock2	Utility	0.2,0.2,0.2,0.0,0.0,0.0,0.5,0.5,0.5
+SoftClock3	Utility	0.2,0.2,0.2,0.0,0.5
+SoftGate	Dynamics	0.5,0.5,0.0
+SpatializeDither	Dithers	1.0,0.0
+Spiral	Saturation	
+Spiral2	Saturation	0.5,0.0,0.5,1.0,1.0
+SquareRoot	Saturation	0.5,0.0,0.5,1.0
+Srsly	Stereo	0.0,0.0,1.0,0.5,1.0
+Srsly2	Stereo	0.5,0.5,1.0,0.5,1.0
+Srsly3	Stereo	0.5,0.5,1.0,0.5,0.5,1.0
+StarChild	Ambience	1.0,0.7,0.2
+StarChild2	Ambience	1.0,0.7,0.2
+StereoChorus	Ambience	0.0,0.0
+StereoDoubler	Ambience	0.6,0.6
+StereoEnsemble	Ambience	0.5,1.0
+StereoFX	Stereo	0.0,0.0,0.0
+StoneFireComp	Dynamics	1.0,0.5,0.5,0.5,1.0,0.5,0.5,0.5,0.5,1.0
+Stonefire	Filter	0.5,0.5,0.5,0.5
+StudioTan	Dithers	0.0
+SubTight	Filter	0.3,0.5
+SubsOnly	Utility	
+Surge	Dynamics	0.0,1.0
+SurgeTide	Dynamics	0.5,0.3,1.0
+Suzan	Filter	0.5,0.5,1.0
+SweetWide	Stereo	0.0,0.5
+Sweeten	Subtlety	0.0
+Swell	Dynamics	0.9,0.5,1.0
+TPDFDither	Dithers	1.0,0.0
+TPDFWide	Dithers	1.0,0.0
+TakeCare	Effects	0.15,0.5,0.5,0.5,0.5,0.5,1.0,1.0
+Tape	Tape	0.5,0.5
+TapeBias	Lo-Fi	0.5
+TapeDelay	Ambience	1.0,0.0,0.5,0.0,1.0,0.0
+TapeDelay2	Ambience	1.0,0.0,0.5,0.0,0.0,1.0
+TapeDither	Dithers	1.0,0.0
+TapeDust	Noise	0.0,1.0
+TapeFat	Filter	1.0,0.0
+TapeHack	Tape	0.1,1.0,1.0
+TapeHack2	Tape	0.1,1.0,1.0
+Texturize	Noise	0.5,0.5,0.5
+TexturizeMS	Noise	0.5,0.5,0.5,0.5,0.5,0.5
+Thunder	Dynamics	0.0,1.0
+ToTape5	Tape	0.25,0.0,0.0,0.0,1.0,1.0
+ToTape6	Tape	0.5,0.5,0.5,0.5,0.5,1.0
+ToTape7	Tape	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+ToTape8	Tape	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+ToTape9	Tape	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+ToVinyl4	Stereo	0.203419,0.3424051,0.32,0.064
+ToneSlant	Filter	0.0,0.0
+TransDesk	Subtlety	
+TremoSquare	Effects	0.5,1.0
+Tremolo	Effects	0.5,1.0
+Trianglizer	Effects	0.0,1.0
+TripleSpread	Ambience	0.5,0.5,0.5
+Tube	Saturation	0.0
+Tube2	Saturation	0.5,0.5
+TubeDesk	Subtlety	
+Ultralight	Reverb	0.65,0.75,0.75,0.75,0.54,0.5,0.0
+Ultralight2	Reverb	0.65,0.75,0.75,0.54,0.5,0.0
+UltrasonX	Brightness	0.5
+Ultrasonic	Brightness	
+UltrasonicLite	Brightness	
+UltrasonicMed	Brightness	
+UnBox	Saturation	0.5,0.0,0.5
+VariMu	Dynamics	0.0,0.5,1.0,1.0
+VerbSevens	Reverb	
+VerbSixes	Reverb	
+VerbThic	Reverb	0.5,1.0,1.0,0.0,1.0
+VerbTiny	Reverb	0.5,1.0,1.0,0.0,1.0
+Verbity	Reverb	0.25,0.0,0.25,0.25
+Verbity2	Reverb	0.5,0.5,0.5,1.0
+Vibrato	Lo-Fi	0.3,0.0,0.4,0.0,1.0
+VinylDither	Dithers	1.0,0.0
+VoiceOfTheStarship	Noise	0.5,0.0
+VoiceTrick	Utility	1.0
+Weave	Saturation	0.1,0.5,1.0
+Weight	Filter	0.5,0.0
+Wider	Stereo	0.5,0.5,1.0
+Wolfbot	Amp Sims	
+WoodenBox	Tone Color	0.5,0.5,0.5
+WoodenChest	Tone Color	0.0,0.5,0.5
+X2Buss	Dynamics	0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,1.0,0.5
+XBandpass	XYZ Filters	0.5,0.5,0.0,1.0
+XHighpass	XYZ Filters	0.5,1.0,0.0,1.0
+XLowpass	XYZ Filters	0.5,1.0,0.0,1.0
+XNotch	XYZ Filters	0.5,1.0,0.0,1.0
+XRegion	XYZ Filters	0.5,0.5,0.5,0.0,1.0
+YBandpass	XYZ Filters	0.1,0.5,0.1,0.1,1.0,1.0
+YHighpass	XYZ Filters	0.1,0.5,0.1,0.1,1.0,1.0
+YLowpass	XYZ Filters	0.1,0.5,0.1,0.1,1.0,1.0
+YNotBandpass	XYZ Filters	0.1,0.5,0.1,0.1,1.0,1.0
+YNotHighpass	XYZ Filters	0.1,0.5,0.1,0.1,1.0,1.0
+YNotLowpass	XYZ Filters	0.1,0.5,0.1,0.1,1.0,1.0
+YNotNotch	XYZ Filters	0.1,0.5,0.1,0.1,1.0,1.0
+YNotch	XYZ Filters	0.1,0.5,0.1,0.1,1.0,1.0
+ZAcidLowpass	XYZ Filters	0.5,0.0,1.0,0.0,0.1,1.0
+ZBandpass	XYZ Filters	0.1,0.5,1.0,0.5
+ZBandpass2	XYZ Filters	0.1,0.5,1.0,0.5
+ZHighpass	XYZ Filters	0.1,0.5,1.0,0.5
+ZHighpass2	XYZ Filters	0.1,0.5,1.0,0.5
+ZLowpass	XYZ Filters	0.1,0.5,1.0,0.5
+ZLowpass2	XYZ Filters	0.1,0.5,1.0,0.5
+ZNotch	XYZ Filters	0.1,0.5,1.0,0.5
+ZNotch2	XYZ Filters	0.1,0.5,1.0,0.5
+ZOutputStage	Distortion	0.1,1.0
+ZRegion	XYZ Filters	0.1,0.5,0.5,0.5,1.0
+ZRegion2	XYZ Filters	0.1,0.5,0.5,0.5,1.0
+Zoom	Distortion	0.5
+curve	Dynamics	
+kAlienSpaceship	Reverb	0.5,0.5,0.5,0.5,0.5,0.5
+kBeyond	Reverb	0.5,1.0,0.5,0.5,0.0,0.5
+kCathedral	Reverb	1.0
+kCathedral2	Reverb	1.0
+kCathedral3	Reverb	0.5,0.5,1.0,0.0,0.25
+kCathedral4	Reverb	0.5,1.0,0.5,0.5,0.0,0.5
+kCathedral5	Reverb	0.5,0.5,0.24,0.5,0.5,0.5
+kChamberAR	Ambience	1.0,0.5,0.0,0.0,0.5
+kCosmos	Reverb	0.5,1.0,0.5,0.5,0.0,0.5
+kCyberCity	Reverb	0.5,1.0,0.5
+kGuitarHall	Reverb	0.5,0.5,1.0,0.0,0.25
+kGuitarHall2	Reverb	0.5,0.5,0.5,0.5,0.5,0.5
+kPlate140	Reverb	1.0,0.5,1.0,0.0,0.25
+kPlate240	Reverb	1.0,0.5,1.0,0.0,0.25
+kPlateA	Reverb	1.0,0.5,1.0,0.0,0.25
+kPlateB	Reverb	1.0,0.5,1.0,0.0,0.25
+kPlateC	Reverb	1.0,0.5,1.0,0.0,0.25
+kPlateD	Reverb	1.0,0.5,1.0,0.0,0.25
+kRockstar	Reverb	0.5,1.0,1.0,0.5
+kRockstar2	Reverb	0.5,0.75,1.0,0.25,0.5
+kStation	Reverb	0.5,0.5,0.5,0.5,0.9,0.5
+kWoodRoom	Reverb	0.5,0.5,0.25,0.5,0.75,0.5
+uLawDecode	Utility	1.0,1.0
+uLawEncode	Utility	1.0,1.0

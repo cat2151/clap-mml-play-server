@@ -155,7 +155,7 @@ impl AudioPluginInfo {
 
     /// 音色そのものが reverb などの effect を内蔵しているか。
     ///
-    /// false の plugin（Dexed・sforzando・Floe・Six Sines・TyrellN6・JC303）は音色が dry なので、client は試聴時に
+    /// false の plugin（Dexed・sforzando・Floe・Six Sines・TyrellN6・JC303・Niner）は音色が dry なので、client は試聴時に
     /// effect を足してよい。未知の plugin は true 側へ倒す（勝手に effect を足させない）。
     /// render 済み wav は音が完成しているので true。`.h2p` は製品ごとに違う
     /// （Zebralette3 は reverb・delay を内蔵する）。
@@ -165,7 +165,8 @@ impl AudioPluginInfo {
             | PatchForm::Sfz
             | PatchForm::FloePreset
             | PatchForm::SixSines
-            | PatchForm::Jc303Preset => false,
+            | PatchForm::Jc303Preset
+            | PatchForm::NinerPreset => false,
             PatchForm::H2p => u_he_product_of(self.plugin_id.as_deref(), &self.plugin_path)
                 .is_none_or(|product| product.builtin_effects),
             PatchForm::Vvp
@@ -336,6 +337,12 @@ fn selector_category(
     display: &str,
     sort: &PatchSortMetadata,
 ) -> Option<String> {
+    if plugin.patch_form == PatchForm::NinerPreset {
+        let path = PathBuf::from(plugin.patch_base.resolve(split_display(display).0));
+        return plugin_presets::niner::factory_preset_of(&path)
+            .and_then(|(_, name)| plugin_presets::niner::factory_part(name))
+            .map(str::to_string);
+    }
     if plugin.patch_form == PatchForm::ApricotPreset {
         let path = PathBuf::from(plugin.patch_base.resolve(split_display(display).0));
         if let Some((_, key)) = plugin_presets::apricot::factory_patch(&path) {

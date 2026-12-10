@@ -1,6 +1,7 @@
 use super::*;
 
 mod apricot;
+mod niner;
 
 fn fake_kind(name: &str, patch_form: PatchForm, patches_dir: Option<&str>) -> PluginKind {
     PluginKind {

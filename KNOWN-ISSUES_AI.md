@@ -1,0 +1,1 @@
+- Niner を鳴らしていたパートを別の音源へ切り替え、Niner のインスタンスが1つも残らなくなると、数秒後に play server が落ちるかもしれない（プラグイン本体の解放後に Niner 内部の thread が動くため。builder thread が終わった後に最後の instance が消える経路を確かめていない）

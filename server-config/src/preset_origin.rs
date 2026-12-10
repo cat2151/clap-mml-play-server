@@ -7,9 +7,11 @@
 
 use std::sync::OnceLock;
 
+use plugin_presets::airwindows_consolidated::AIRWINDOWS_CONSOLIDATED_PLUGIN_ID;
 use plugin_presets::apricot::APRICOT_PLUGIN_ID;
 use plugin_presets::dexed::DEXED_PLUGIN_ID;
 use plugin_presets::dragonfly::dragonfly_plugin;
+use plugin_presets::niner::NINER_PLUGIN_ID;
 use plugin_presets::obxf::OBXF_PLUGIN_ID;
 use plugin_presets::shu::SHU_PLUGIN_ID;
 use plugin_presets::surge_fx::SURGE_FX_PLUGIN_ID;
@@ -35,6 +37,7 @@ pub enum PresetOrigin {
 const ALL_BUNDLED_PLUGIN_IDS: &[&str] = &[
     APRICOT_PLUGIN_ID,
     JC303_PLUGIN_ID,
+    NINER_PLUGIN_ID,
     OBXF_PLUGIN_ID,
     SIX_SINES_PLUGIN_ID,
     TYRELLN6_PLUGIN_ID,
@@ -43,6 +46,7 @@ const ALL_BUNDLED_PLUGIN_IDS: &[&str] = &[
     SURGE_FX_PLUGIN_ID,
     VOYAGE_VOYAGE_PLUGIN_ID,
     SHU_PLUGIN_ID,
+    AIRWINDOWS_CONSOLIDATED_PLUGIN_ID,
 ];
 
 /// Dexed の `assets/builtin_pgm.zip` が Cartridges へ展開する物。

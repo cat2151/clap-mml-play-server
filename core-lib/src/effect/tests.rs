@@ -7,6 +7,7 @@
 //! CMRT_TEST_SURGEFX_PRESETS=%ProgramData%\Surge XT\fx_presets
 //! CMRT_TEST_TONE3000_CLAP=C:\Program Files\Common Files\CLAP\TONE3000.clap
 //! CMRT_TEST_TONE3000_PRESETS=%ProgramData%\TONE3000\Presets\Factory
+//! CMRT_TEST_AIRWINDOWS_CONSOLIDATED_CLAP=C:\Program Files\Common Files\CLAP\Airwindows Consolidated.clap
 //! CMRT_TEST_DRAGONFLY_DIR=C:\Program Files\Common Files\CLAP\dragonfly-reverb
 //! CMRT_TEST_SHU_CLAP=C:\Program Files\Common Files\CLAP\shimmer-reverb\Shu.clap
 //! CMRT_TEST_VOYAGE_CLAP=C:\Program Files\Common Files\CLAP\shimmer-reverb\Voyage Voyage.clap
@@ -52,6 +53,7 @@ fn rms_dbfs_of_silence_is_negative_infinity() {
     assert!((rms_dbfs(&[1.0, -1.0, 1.0, -1.0]) - 0.0).abs() < 1e-5);
 }
 
+mod airwindows_consolidated;
 mod dragonfly;
 mod shu;
 mod surge_fx;

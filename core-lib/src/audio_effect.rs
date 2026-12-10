@@ -22,6 +22,7 @@ use std::path::{Path, PathBuf};
 use anyhow::{bail, Context, Result};
 use serde::{Deserialize, Serialize};
 
+use crate::airwindows_consolidated_preset::AIRWINDOWS_CONSOLIDATED_PLUGIN_ID;
 use crate::dragonfly_preset::DRAGONFLY_PLUGINS;
 use crate::logging::emit_diagnostic;
 use crate::shu_preset::SHU_PLUGIN_ID;
@@ -260,6 +261,13 @@ pub fn builtin_effect_plugins() -> Vec<AudioEffectPluginInfo> {
         shu.to_string_lossy().into_owned(),
         SHU_PLUGIN_ID,
         shu,
+    ));
+    let consolidated = cmrt_server_config::default_airwindows_consolidated_plugin_path();
+    plugins.push(AudioEffectPluginInfo::new(
+        "Airwindows Consolidated",
+        consolidated.to_string_lossy().into_owned(),
+        AIRWINDOWS_CONSOLIDATED_PLUGIN_ID,
+        consolidated,
     ));
     if let Some(root) = cmrt_server_config::default_voyage_voyage_preset_root() {
         plugins.push(AudioEffectPluginInfo::new(

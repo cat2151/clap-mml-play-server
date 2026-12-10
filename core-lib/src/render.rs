@@ -24,6 +24,7 @@ mod descriptor;
 mod floe_preset;
 mod instance;
 mod lifecycle;
+mod niner_patch;
 mod offline;
 mod parallel;
 mod patch_state;
@@ -219,6 +220,8 @@ impl RealtimeRenderer {
                 load_h2p_state(&mut plugin_instance, &descriptor.id, patch)?;
             } else if wire.form == PatchForm::ApricotPreset {
                 apricot_patch::load_apricot_preset(&mut plugin_instance, &descriptor.id, patch)?;
+            } else if wire.form == PatchForm::NinerPreset {
+                niner_patch::load_niner_preset(&mut plugin_instance, &descriptor.id, patch)?;
             } else if wire.form == PatchForm::Jc303Preset {
                 let template = init_state.as_deref().ok_or_else(|| {
                     anyhow::anyhow!("JC303 の init state を保存できない requested='{patch}'")

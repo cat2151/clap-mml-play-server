@@ -74,6 +74,19 @@ pub fn builtin_plugin_profiles() -> BTreeMap<String, PluginProfile> {
             },
         ),
         (
+            "Niner".to_string(),
+            PluginProfile {
+                plugin_path: if cfg!(windows) {
+                    r"C:\Program Files\Common Files\CLAP\niner.clap".into()
+                } else {
+                    String::new()
+                },
+                plugin_id: Some(crate::NINER_PLUGIN_ID.into()),
+                // factory 音色は本体の中にあり、音色置き場を持たない。
+                patches_dirs: None,
+            },
+        ),
+        (
             "OB-Xf".to_string(),
             PluginProfile {
                 plugin_path: if cfg!(windows) {
@@ -206,6 +219,8 @@ pub enum PatchForm {
     Jc303Preset,
     /// Apricot の `.synthpatch`。factory は bundle 以下の仮想パス。
     ApricotPreset,
+    /// Niner の factory 音色。`<本体>.clap/<音色名>.niner` の仮想パスで、本体の中の音色を名前で指す。
+    NinerPreset,
     /// ファイル 1 つ = 音源 1 つ。組み込み cache-player の `.wav`（DAW の cell キャッシュ）。
     ///
     /// 他の形と違い、**音色ではなく録音済みの音そのもの**を指す。それでも patch 文字列の
@@ -245,6 +260,8 @@ pub fn patch_form_of(plugin_id: Option<&str>, plugin_path: &str) -> PatchForm {
         PatchForm::SixSines
     } else if plugin_presets::apricot::is_apricot(plugin_id, plugin_path) {
         PatchForm::ApricotPreset
+    } else if plugin_presets::niner::is_niner(plugin_id, plugin_path) {
+        PatchForm::NinerPreset
     } else if matches(JC303_PLUGIN_ID, "jc303") {
         PatchForm::Jc303Preset
     } else if u_he_product_of(plugin_id, plugin_path).is_some() {

@@ -63,6 +63,31 @@ fn known_plugins_describe_selector_categories_without_client_branching() {
 
     let dexed = plugin("Dexed", DEXED_PLUGIN_ID).describe_patch("Factory.syx/00 Init", None);
     assert_eq!(dexed.selector_category, None);
+
+    let niner = AudioPluginInfo::new(
+        "Niner",
+        "X:/plugins/niner.clap",
+        Some(cmrt_server_config::NINER_PLUGIN_ID.into()),
+        PatchBase::per_root(vec![cmrt_server_config::PatchRoot::named_by_folder(
+            "X:/plugins/niner.clap",
+        )]),
+    );
+    for (display, part) in [
+        ("niner.clap/808.niner", Some("kick")),
+        ("niner.clap/sd2.niner", Some("snare")),
+        ("niner.clap/hh.niner", Some("hi-hat")),
+        ("niner.clap/clap.niner", Some("percussion")),
+        ("niner.clap/Future.niner", None),
+    ] {
+        let patch = niner.describe_patch(display, None);
+        assert_eq!(patch.selector_category.as_deref(), part, "{display}");
+        assert_eq!(
+            niner.selector_category(display).as_deref(),
+            part,
+            "{display}"
+        );
+    }
+    assert!(!niner.has_builtin_effects());
 }
 
 #[test]

@@ -6,6 +6,10 @@ use anyhow::{bail, Context, Result};
 
 use super::renderer::EffectRenderer;
 use super::rms_dbfs;
+use crate::airwindows_consolidated_preset::{
+    consolidated_effect, consolidated_state_blob, selected_effect_name, ConsolidatedEffect,
+    AIRWINDOWS_CONSOLIDATED_PLUGIN_ID,
+};
 use crate::audio_effect::PresetLocation;
 use crate::dragonfly_preset::{dragonfly_plugin, dragonfly_state_blob};
 use crate::shu_preset::{shu_preset, shu_state_blob, SHU_PLUGIN_ID};
@@ -40,8 +44,8 @@ impl EffectRenderer {
     /// factory preset を載せる。形式は載っている plugin で決まる。
     ///
     /// Surge XT Effects は `.srgfx` の先頭 snapshot、TONE3000 は `.t3kpreset`
-    /// （`activePresetId` はファイル名の uuid）、Voyage Voyage は `.pst`、Dragonfly Reverb と Shu は
-    /// 組み込みの表を `value` で引く。
+    /// （`activePresetId` はファイル名の uuid）、Voyage Voyage は `.pst`、Dragonfly Reverb・Shu・
+    /// Airwindows Consolidated は組み込みの表を `value` で引く。
     pub fn load_preset(&mut self, location: &PresetLocation) -> Result<()> {
         let path = location.path.as_path();
         if let Some(dragonfly) = dragonfly_plugin(self.plugin_id()) {
@@ -52,6 +56,9 @@ impl EffectRenderer {
                 .with_context(|| format!("{} preset '{}' の load", dragonfly.name, preset.name));
         }
         match self.plugin_id() {
+            AIRWINDOWS_CONSOLIDATED_PLUGIN_ID => {
+                self.load_consolidated_effect(consolidated_effect(&location.value)?)
+            }
             SHU_PLUGIN_ID => {
                 let preset = shu_preset(&location.value)?;
                 let blob = shu_state_blob(self.init_state(), preset)?;
@@ -85,6 +92,23 @@ impl EffectRenderer {
             }
             other => bail!("plugin '{other}' の preset 形式を知らない"),
         }
+    }
+
+    /// Airwindows Consolidated の収録 effect を既定値で選ぶ。plugin は選べない名前を黙って
+    /// 無視するので、保存し直した state の選択名が要求と違えばエラーにする。
+    pub fn load_consolidated_effect(&mut self, effect: &ConsolidatedEffect) -> Result<()> {
+        self.ensure_plugin(AIRWINDOWS_CONSOLIDATED_PLUGIN_ID)?;
+        let blob = consolidated_state_blob(self.init_state(), effect)?;
+        self.load_state(&blob)
+            .with_context(|| format!("Airwindows Consolidated '{}' の load", effect.name))?;
+        let selected = selected_effect_name(&self.save_state()?)?;
+        if selected != effect.name {
+            bail!(
+                "Airwindows Consolidated で '{}' を選べなかった（選ばれているのは '{selected}'）",
+                effect.name
+            );
+        }
+        Ok(())
     }
 
     /// state を読ませて、plugin が保存し直した自己申告を返す。

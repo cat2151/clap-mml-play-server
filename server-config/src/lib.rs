@@ -11,6 +11,7 @@
 
 mod apricot_catalog;
 mod effect_defaults;
+mod niner_catalog;
 mod patch_base;
 mod patch_catalog;
 mod patch_dirs;
@@ -24,9 +25,10 @@ mod primary_plugin;
 mod u_he_products;
 
 pub use effect_defaults::{
-    default_dragonfly_plugin_path, default_shu_plugin_path, default_surge_fx_plugin_path,
-    default_surge_fx_preset_root, default_tone3000_plugin_path, default_tone3000_preset_root,
-    default_voyage_voyage_plugin_path, default_voyage_voyage_preset_root,
+    default_airwindows_consolidated_plugin_path, default_dragonfly_plugin_path,
+    default_shu_plugin_path, default_surge_fx_plugin_path, default_surge_fx_preset_root,
+    default_tone3000_plugin_path, default_tone3000_preset_root, default_voyage_voyage_plugin_path,
+    default_voyage_voyage_preset_root,
 };
 pub use patch_base::{PatchBase, PatchRoot};
 pub use patch_catalog::{
@@ -48,6 +50,7 @@ pub use plugin_identity::{
 };
 pub use plugin_presets::apricot::APRICOT_PLUGIN_ID;
 pub use plugin_presets::floe::{floe_note_assignments, floe_preset_is_percussion};
+pub use plugin_presets::niner::NINER_PLUGIN_ID;
 pub use plugin_presets::obxf::{OBXF_PATCH_TAG, OBXF_PLUGIN_ID};
 pub use plugin_presets::sforzando::{
     resolve_sforzando_preset, resolve_sforzando_program, sfz_is_drum_kit, sfz_note_assignments,

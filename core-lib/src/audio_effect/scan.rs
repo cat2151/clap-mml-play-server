@@ -5,7 +5,8 @@
 //! - TONE3000: ファイル名が uuid で読めないので、preset 内の `name` を値にする。
 //!   同名が 2 件あっても両方載せ、引くときに曖昧エラーにする
 //! - Voyage Voyage: Presets root からの相対パスから拡張子を除いた物（区切りは `/`）
-//! - Dragonfly Reverb / Shu: preset は host 側の組み込み表。表の preset 名を値にし、ファイルは走査しない
+//! - Dragonfly Reverb / Shu / Airwindows Consolidated: preset は host 側の組み込み表。
+//!   表の preset 名（Consolidated は収録 effect の登録名）を値にし、ファイルは走査しない
 
 use std::path::{Path, PathBuf};
 
@@ -13,6 +14,9 @@ use anyhow::Result;
 use plugin_presets::effect_preset::{relative_display, PresetValue};
 
 use super::{AudioEffectPluginInfo, AudioEffectPreset};
+use crate::airwindows_consolidated_preset::{
+    consolidated_preset_values, AIRWINDOWS_CONSOLIDATED_PLUGIN_ID,
+};
 use crate::dragonfly_preset::{builtin_preset_values, dragonfly_plugin};
 use crate::shu_preset::{shu_preset_values, SHU_PLUGIN_ID};
 use crate::surge_fx_preset::{surge_fx_value, SRGFX_EXTENSION, SURGE_FX_PLUGIN_ID};
@@ -33,6 +37,10 @@ pub(super) fn scan_presets(
     }
     if plugin.plugin_id == SHU_PLUGIN_ID {
         push_builtin_presets(plugin, shu_preset_values(), presets);
+        return;
+    }
+    if plugin.plugin_id == AIRWINDOWS_CONSOLIDATED_PLUGIN_ID {
+        push_builtin_presets(plugin, consolidated_preset_values(), presets);
         return;
     }
     let (extension, describe): (&str, DescribePreset) = match plugin.plugin_id.as_str() {

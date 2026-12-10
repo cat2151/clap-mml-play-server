@@ -102,6 +102,7 @@ fn plugins_shipped_whole_are_bundled() {
             "Apricot.clap/patches/Factory Arps/AR Dirty Square FD.synthpatch",
         ),
         (JC303_PLUGIN_ID, "factory/dice_acid.json"),
+        (NINER_PLUGIN_ID, "niner.clap/808.niner"),
         (
             OBXF_PLUGIN_ID,
             "ProgramData/Surge Synth Team/OB-Xf/Patches/Atmospheres/Bouncing Phaser.fxp:o",
@@ -162,6 +163,11 @@ fn effects_follow_the_bundled_table() {
             PresetOrigin::Bundled,
         ),
         (SHU_PLUGIN_ID, "Shu.clap", PresetOrigin::Bundled),
+        (
+            AIRWINDOWS_CONSOLIDATED_PLUGIN_ID,
+            "Airwindows Consolidated.clap",
+            PresetOrigin::Bundled,
+        ),
         (
             TONE3000_PLUGIN_ID,
             "Factory/0f1e.t3kpreset",

@@ -129,6 +129,27 @@ pub fn default_shu_plugin_path() -> PathBuf {
     PathBuf::new()
 }
 
+/// Airwindows Consolidated のパス。effect の一覧は host 側の組み込み表で、置き場は無い。
+#[cfg(target_os = "windows")]
+pub fn default_airwindows_consolidated_plugin_path() -> PathBuf {
+    PathBuf::from(r"C:\Program Files\Common Files\CLAP\Airwindows Consolidated.clap")
+}
+
+#[cfg(target_os = "macos")]
+pub fn default_airwindows_consolidated_plugin_path() -> PathBuf {
+    PathBuf::from("/Library/Audio/Plug-Ins/CLAP/Airwindows Consolidated.clap")
+}
+
+#[cfg(target_os = "linux")]
+pub fn default_airwindows_consolidated_plugin_path() -> PathBuf {
+    PathBuf::from("/usr/lib/clap/Airwindows Consolidated.clap")
+}
+
+#[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
+pub fn default_airwindows_consolidated_plugin_path() -> PathBuf {
+    PathBuf::new()
+}
+
 /// Voyage Voyage のパス。Shu と同じディレクトリに入る。
 #[cfg(target_os = "windows")]
 pub fn default_voyage_voyage_plugin_path() -> &'static str {

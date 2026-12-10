@@ -384,4 +384,5 @@ fn installed_surge_catalog_has_the_expected_categories_and_kinds() {
     );
 }
 
+mod airwindows_consolidated;
 mod dragonfly;
