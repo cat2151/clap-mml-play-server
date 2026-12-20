@@ -69,10 +69,7 @@ pub fn plugin_kinds(cfg: &ServerConfig, core_cfg: &CoreConfig) -> Vec<PluginKind
             continue;
         }
         let patch_form = patch_form_of(profile.plugin_id.as_deref(), &profile.plugin_path);
-        let patch_base = if matches!(
-            patch_form,
-            PatchForm::ApricotPreset | PatchForm::NinerPreset
-        ) {
+        let patch_base = if matches!(patch_form, PatchForm::SynthPatch | PatchForm::NinerPreset) {
             cmrt_server_config::resolve_patch_catalog_roots(
                 profile.plugin_id.as_deref(),
                 &profile.plugin_path,

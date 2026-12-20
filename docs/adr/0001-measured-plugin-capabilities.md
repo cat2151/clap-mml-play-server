@@ -59,6 +59,8 @@ MIDI dialect には `note_id` が無いので `NOTE_END` が返らない。**Dex
 | Vaporizer2 | **音色ファイル `.vvp` の `m_uPolyMode`**（[0014](0014-vvp-as-clap-state.md)） |
 | Six Sines | 音色ファイル `.sxsnp` の param `523`（[0022](0022-six-sines-sxsnp-state-and-github-factory.md)） |
 
+ほかのプラグインの材料は `core-lib/src/audio_plugin/voicing.rs` と TUI 側 `docs/adr/0008-voicing-per-patch.md`。
+
 ## 残っている契約違反（承知のうえ）
 
 host は広告された本数ぶんの buffer を渡すべきだが、このコードは

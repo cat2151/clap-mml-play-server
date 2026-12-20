@@ -9,8 +9,8 @@
 //! 固定の既定プラグイン Surge XT の解決規則も、プラグインをロードするこちら側の知識として
 //! ここが持つ。
 
-mod apricot_catalog;
 mod effect_defaults;
+mod nakst_catalog;
 mod niner_catalog;
 mod patch_base;
 mod patch_catalog;
@@ -48,14 +48,14 @@ pub use plugin_identity::{
     SFORZANDO_PLUGIN_ID, SIX_SINES_PLUGIN_ID, SURGE_XT_PLUGIN_ID, TYRELLN6_PLUGIN_ID,
     VAPORIZER2_PLUGIN_ID, ZEBRALETTE3_PLUGIN_ID,
 };
-pub use plugin_presets::apricot::APRICOT_PLUGIN_ID;
 pub use plugin_presets::floe::{floe_note_assignments, floe_preset_is_percussion};
+pub use plugin_presets::nakst::{ALTITUDE_PATCH_TAG, ALTITUDE_PLUGIN_ID, APRICOT_PLUGIN_ID};
 pub use plugin_presets::niner::NINER_PLUGIN_ID;
 pub use plugin_presets::obxf::{OBXF_PATCH_TAG, OBXF_PLUGIN_ID};
 pub use plugin_presets::sforzando::{
     resolve_sforzando_preset, resolve_sforzando_program, sfz_is_drum_kit, sfz_note_assignments,
-    sfz_one_shot_notes, sfz_sample_weight, SforzandoPresetRef, SforzandoProgramRef,
-    SfzSampleWeight,
+    sfz_one_shot_notes, sfz_sample_files, sfz_sample_weight, SforzandoPresetRef,
+    SforzandoProgramRef, SfzSampleWeight,
 };
 pub use plugin_presets::vaporizer2::VAPORIZER2_CATEGORY_CODES;
 pub use plugin_presets::{lexical_absolute, DrumKitNote};

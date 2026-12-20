@@ -25,7 +25,7 @@ use std::path::{Path, PathBuf};
 pub use ariax::{resolve_sforzando_preset, SforzandoPresetRef};
 pub use drum_kit::sfz_is_drum_kit;
 pub use note_assignments::{sfz_note_assignments, sfz_one_shot_notes};
-pub use sample_weight::{sfz_sample_weight, SfzSampleWeight};
+pub use sample_weight::{sfz_sample_files, sfz_sample_weight, SfzSampleWeight};
 pub use sfz_regions::sfz_files_without_cc1;
 
 use roots::{catalog_roots, CatalogRoots};

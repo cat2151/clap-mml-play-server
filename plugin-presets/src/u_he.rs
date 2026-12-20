@@ -3,6 +3,9 @@
 //! config.toml の `patches_dirs` は使わない。再インストールや本体側の設定変更のたびに
 //! toml を書き直す二度手間になり、書き忘れると本体と食い違うため。
 
+mod h2p;
+pub use h2p::{H2pControl, H2pPatch, H2P_VERIFIED_VERSION};
+
 /// `HKCU\Software\u-he\<product>` の `DataPath` の下の `Presets\<product>`。
 /// `UserPresets` は含めない。`DataPath` が無い・空なら空の一覧。
 pub fn u_he_preset_dirs(product: &str) -> Vec<String> {

@@ -59,20 +59,25 @@ impl PluginProfile {
 /// パスは OS ごとの標準インストール先（[`default_plugin_path`] などと同じ根拠）。
 /// 別の場所に入れている場合だけ `[plugins.<名前>]` に `plugin_path` を書けばよく、
 /// `plugin_id` や `patches_dirs` はここの値が引き継がれる。
+fn nakst_profile(synth: &plugin_presets::nakst::NakstSynth) -> (String, PluginProfile) {
+    (
+        synth.product.to_string(),
+        PluginProfile {
+            plugin_path: if cfg!(windows) {
+                format!(r"C:\Program Files\Common Files\CLAP\{}.clap", synth.product)
+            } else {
+                String::new()
+            },
+            plugin_id: Some(synth.plugin_id.into()),
+            patches_dirs: Some(synth.preset_dirs()),
+        },
+    )
+}
+
 pub fn builtin_plugin_profiles() -> BTreeMap<String, PluginProfile> {
     BTreeMap::from([
-        (
-            "Apricot".to_string(),
-            PluginProfile {
-                plugin_path: if cfg!(windows) {
-                    r"C:\Program Files\Common Files\CLAP\Apricot.clap".into()
-                } else {
-                    String::new()
-                },
-                plugin_id: Some(crate::APRICOT_PLUGIN_ID.into()),
-                patches_dirs: Some(plugin_presets::apricot::apricot_preset_dirs()),
-            },
-        ),
+        nakst_profile(&plugin_presets::nakst::APRICOT),
+        nakst_profile(&plugin_presets::nakst::ALTITUDE),
         (
             "Niner".to_string(),
             PluginProfile {
@@ -217,8 +222,10 @@ pub enum PatchForm {
     H2p,
     /// ファイル 1 つ = 音色 1 つ。JC303 の `.json`（init state を雛形に値を書き込んで CLAP state へ）。
     Jc303Preset,
-    /// Apricot の `.synthpatch`。factory は bundle 以下の仮想パス。
-    ApricotPreset,
+    /// nakst 製（Apricot・Altitude）の `.synthpatch`。factory は bundle 以下の仮想パス。
+    ///
+    /// Apricot と Altitude が同じ拡張子を読む。どちらへ送るかは patch タグで決める。
+    SynthPatch,
     /// Niner の factory 音色。`<本体>.clap/<音色名>.niner` の仮想パスで、本体の中の音色を名前で指す。
     NinerPreset,
     /// ファイル 1 つ = 音源 1 つ。組み込み cache-player の `.wav`（DAW の cell キャッシュ）。
@@ -258,8 +265,8 @@ pub fn patch_form_of(plugin_id: Option<&str>, plugin_path: &str) -> PatchForm {
         PatchForm::Vvp
     } else if matches(SIX_SINES_PLUGIN_ID, "six sines") {
         PatchForm::SixSines
-    } else if plugin_presets::apricot::is_apricot(plugin_id, plugin_path) {
-        PatchForm::ApricotPreset
+    } else if plugin_presets::nakst::nakst_synth_of(plugin_id, plugin_path).is_some() {
+        PatchForm::SynthPatch
     } else if plugin_presets::niner::is_niner(plugin_id, plugin_path) {
         PatchForm::NinerPreset
     } else if matches(JC303_PLUGIN_ID, "jc303") {
@@ -298,10 +305,13 @@ pub fn merged_plugin_profiles(
         if plugin_presets::obxf::is_obxf(profile.plugin_id.as_deref(), &profile.plugin_path) {
             profile.patches_dirs = Some(plugin_presets::obxf::obxf_preset_dirs());
         }
+        if let Some(synth) = plugin_presets::nakst::nakst_synth_of(
+            profile.plugin_id.as_deref(),
+            &profile.plugin_path,
+        ) {
+            profile.patches_dirs = Some(synth.preset_dirs());
+        }
         match patch_form_of(profile.plugin_id.as_deref(), &profile.plugin_path) {
-            PatchForm::ApricotPreset => {
-                profile.patches_dirs = Some(plugin_presets::apricot::apricot_preset_dirs())
-            }
             PatchForm::Vvp => {
                 profile.patches_dirs = Some(plugin_presets::vaporizer2::vaporizer2_preset_dirs())
             }

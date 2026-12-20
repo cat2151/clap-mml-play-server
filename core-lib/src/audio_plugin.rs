@@ -12,8 +12,6 @@ use serde::{Deserialize, Serialize};
 use crate::{
     patch_list::MergedPatches,
     patch_tag::{patch_form_of_path, split_display, wire_from_display},
-    read_vvp_header,
-    six_sines::read_six_sines_voicing,
     PatchVoicing,
 };
 use cmrt_server_config::{
@@ -169,10 +167,9 @@ impl AudioPluginInfo {
             | PatchForm::NinerPreset => false,
             PatchForm::H2p => u_he_product_of(self.plugin_id.as_deref(), &self.plugin_path)
                 .is_none_or(|product| product.builtin_effects),
-            PatchForm::Vvp
-            | PatchForm::StateFile
-            | PatchForm::CacheWav
-            | PatchForm::ApricotPreset => true,
+            PatchForm::Vvp | PatchForm::StateFile | PatchForm::CacheWav | PatchForm::SynthPatch => {
+                true
+            }
         }
     }
 }
@@ -255,19 +252,6 @@ impl AudioPluginCatalog {
     }
 }
 
-pub fn plugin_voicing_source(plugin_id: Option<&str>, plugin_path: &str) -> PluginVoicingSource {
-    if is_surge(plugin_id, plugin_path) {
-        PluginVoicingSource::ExternalLookup
-    } else if matches!(
-        patch_form_of(plugin_id, plugin_path),
-        PatchForm::Vvp | PatchForm::SixSines
-    ) {
-        PluginVoicingSource::CatalogMetadata
-    } else {
-        PluginVoicingSource::AssumePoly
-    }
-}
-
 /// Compatibility lookup keys for a persisted display patch name.
 ///
 /// Adapter-specific legacy prefixes remain server-owned; clients simply try
@@ -293,31 +277,7 @@ fn describe_patch(
     display: &str,
     absolute_path: Option<&Path>,
 ) -> AudioPatch {
-    let voicing = match plugin.voicing_source() {
-        PluginVoicingSource::ExternalLookup => PatchVoicingHint::ExternalLookup {
-            key: display.to_string(),
-        },
-        PluginVoicingSource::CatalogMetadata if plugin.patch_form == PatchForm::SixSines => {
-            PatchVoicingHint::Known {
-                voicing: absolute_path.map_or(PatchVoicing::Unknown, read_six_sines_voicing),
-            }
-        }
-        PluginVoicingSource::CatalogMetadata => {
-            let voicing = absolute_path
-                .and_then(|path| read_vvp_header(path).ok())
-                .map_or(PatchVoicing::Unknown, |header| {
-                    if header.poly {
-                        PatchVoicing::Poly
-                    } else {
-                        PatchVoicing::Mono
-                    }
-                });
-            PatchVoicingHint::Known { voicing }
-        }
-        PluginVoicingSource::AssumePoly => PatchVoicingHint::Known {
-            voicing: PatchVoicing::Poly,
-        },
-    };
+    let voicing = voicing::describe(plugin, display, absolute_path);
     let sort = patch_sort_metadata(display);
     AudioPatch {
         reference: PatchRef {
@@ -343,9 +303,9 @@ fn selector_category(
             .and_then(|(_, name)| plugin_presets::niner::factory_part(name))
             .map(str::to_string);
     }
-    if plugin.patch_form == PatchForm::ApricotPreset {
+    if plugin.patch_form == PatchForm::SynthPatch {
         let path = PathBuf::from(plugin.patch_base.resolve(split_display(display).0));
-        if let Some((_, key)) = plugin_presets::apricot::factory_patch(&path) {
+        if let Some((_, key)) = plugin_presets::nakst::factory_patch(&path) {
             return key
                 .strip_prefix("patches/")?
                 .split_once('/')
@@ -398,10 +358,13 @@ fn is_surge(plugin_id: Option<&str>, plugin_path: &str) -> bool {
     }
 }
 
+mod nakst_voicing;
 mod sort_metadata;
+mod voicing;
 
 pub use sort_metadata::patch_sort_metadata;
 use sort_metadata::{has_surge_prefix, vvp_category_code};
+pub use voicing::plugin_voicing_source;
 
 #[cfg(test)]
 mod tests;

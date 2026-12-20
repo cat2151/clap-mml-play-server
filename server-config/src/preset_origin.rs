@@ -8,9 +8,9 @@
 use std::sync::OnceLock;
 
 use plugin_presets::airwindows_consolidated::AIRWINDOWS_CONSOLIDATED_PLUGIN_ID;
-use plugin_presets::apricot::APRICOT_PLUGIN_ID;
 use plugin_presets::dexed::DEXED_PLUGIN_ID;
 use plugin_presets::dragonfly::dragonfly_plugin;
+use plugin_presets::nakst::{ALTITUDE_PLUGIN_ID, APRICOT_PLUGIN_ID};
 use plugin_presets::niner::NINER_PLUGIN_ID;
 use plugin_presets::obxf::OBXF_PLUGIN_ID;
 use plugin_presets::shu::SHU_PLUGIN_ID;
@@ -35,6 +35,7 @@ pub enum PresetOrigin {
 
 /// 置いてある preset を丸ごと同梱と扱う plugin（user 置き場は走査していない）。
 const ALL_BUNDLED_PLUGIN_IDS: &[&str] = &[
+    ALTITUDE_PLUGIN_ID,
     APRICOT_PLUGIN_ID,
     JC303_PLUGIN_ID,
     NINER_PLUGIN_ID,

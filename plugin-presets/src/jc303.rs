@@ -5,7 +5,8 @@
 //! 同じ単位なので、init state を雛形に書き込む（[`jc303_state_blob`]）。preset に無い parameter は
 //! init state の既定値のまま残る。本体の preset 読み込みも、preset に無い parameter を既定値へ戻す。
 //!
-//! choice の名前を番号へ直す表は state に無いので、呼び出し側が plugin へ問い合わせて渡す。
+//! choice の名前を番号へ直す表は state に無いので、呼び出し側が plugin へ問い合わせて渡す
+//! （[`choice_index`]）。
 
 use std::io::Cursor;
 
@@ -16,6 +17,14 @@ use xmltree::{Element, EmitterConfig};
 use crate::surge_fx::juce_xml;
 
 pub const JSON_EXTENSION: &str = "json";
+
+/// 内蔵 sequencer を host の transport に合わせるか。init state の既定は Host で、transport が動くと
+/// 内蔵の pattern が鳴り、渡した音符は鳴らない。
+const SEQUENCER_SYNC: &str = "seqSyncMode";
+const SYNC_INTERNAL: &str = "0";
+
+/// 選択肢を読み出すときの 0..1 の刻み数。選択肢が数百あっても取りこぼさない細かさ。
+const CHOICE_SCAN_STEPS: u32 = 1024;
 
 /// preset に `modKnob1` / `modKnob2` が無いときの割り当て。本体の既定と同じ。
 const DEFAULT_MOD_KNOBS: [&str; 2] = ["filterMorph", "filterFm"];
@@ -58,6 +67,9 @@ pub fn jc303_state_blob(
     let mut state = Element::parse(Cursor::new(juce_xml::decode(init_state)?.as_bytes()))
         .context("JC303 の init state の XML が不正")?;
 
+    if let Some(sync) = param_mut(&mut state, SEQUENCER_SYNC) {
+        sync.attributes.insert("value".into(), SYNC_INTERNAL.into());
+    }
     if let Some(values) = preset.get("values") {
         let values = values
             .as_object()
@@ -71,17 +83,9 @@ pub fn jc303_state_blob(
                 Value::String(choice) => choice_index(id, choice)? as f64,
                 other => bail!("JC303 preset の '{id}' の値の型が読めない: {other}"),
             };
-            let param = state
-                .children
-                .iter_mut()
-                .filter_map(|node| node.as_mut_element())
-                .find(|element| {
-                    element.name == "PARAM"
-                        && element.attributes.get("id").map(String::as_str) == Some(id)
-                })
-                .with_context(|| {
-                    format!("JC303 の state に parameter '{id}' が無い（preset にはある）")
-                })?;
+            let param = param_mut(&mut state, id).with_context(|| {
+                format!("JC303 の state に parameter '{id}' が無い（preset にはある）")
+            })?;
             param
                 .attributes
                 .insert("value".to_string(), plain.to_string());
@@ -99,6 +103,47 @@ pub fn jc303_state_blob(
         state.attributes.insert(key, knob.to_string());
     }
     Ok(juce_xml::encode(&emit(&state)))
+}
+
+/// parameter `id` の選択肢のうち、`name` が何番目か。
+///
+/// `text_of(CLAP param id, 値)` は plugin の `value_to_text`。CLAP の値は 0..1 に正規化され、choice も
+/// stepped として公開されないので、選択肢の数は info から取れない。そこで 0..1 を細かく刻んで
+/// 表示名を読み、並んだ選択肢名から番号を決める。
+pub fn choice_index(
+    id: &str,
+    name: &str,
+    mut text_of: impl FnMut(u32, f64) -> Result<String>,
+) -> Result<usize> {
+    let param_id = juce_param_id(id);
+    let mut choices: Vec<String> = Vec::new();
+    for step in 0..=CHOICE_SCAN_STEPS {
+        let text = text_of(param_id, f64::from(step) / f64::from(CHOICE_SCAN_STEPS))
+            .with_context(|| format!("JC303 の parameter '{id}' の表示名を読めない"))?;
+        if choices.last() != Some(&text) {
+            choices.push(text);
+        }
+    }
+    choices
+        .iter()
+        .position(|choice| choice == name)
+        .with_context(|| format!("JC303 の '{id}' に選択肢 '{name}' が無い（選択肢: {choices:?}）"))
+}
+
+/// JUCE が CLAP param id にする、parameter ID 文字列の `String::hashCode()`。
+pub fn juce_param_id(id: &str) -> u32 {
+    id.chars()
+        .fold(0, |hash, c| hash.wrapping_mul(31).wrapping_add(c as u32))
+}
+
+fn param_mut<'a>(state: &'a mut Element, id: &str) -> Option<&'a mut Element> {
+    state
+        .children
+        .iter_mut()
+        .filter_map(|node| node.as_mut_element())
+        .find(|element| {
+            element.name == "PARAM" && element.attributes.get("id").map(String::as_str) == Some(id)
+        })
 }
 
 fn emit(root: &Element) -> String {

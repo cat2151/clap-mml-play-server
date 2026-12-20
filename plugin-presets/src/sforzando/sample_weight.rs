@@ -39,6 +39,16 @@ pub fn sfz_sample_weight(path: &Path) -> anyhow::Result<SfzSampleWeight> {
     scan_sfz(path).map(|scan| scan.weight)
 }
 
+/// `path` の `.sfz` が参照する sample の path。重複は除き、存在するかは確かめない。
+///
+/// [`sfz_sample_weight`] と同じ走査で、sample には触らない（HDD では1件の stat も数 ms かかる）。
+/// `$` を含む参照は展開できないので入らない。
+pub fn sfz_sample_files(path: &Path) -> anyhow::Result<Vec<PathBuf>> {
+    let walked = walk_sfz(path)?;
+    let expanded = walked.samples.into_iter().filter(|s| !s.unexpanded);
+    Ok(expanded.map(|sample| sample.path).collect())
+}
+
 /// [`sfz_sample_weight`] と同じ走査で集めた、sample の集計と読めた `#include` 先。
 pub(super) struct SfzScan {
     pub weight: SfzSampleWeight,
@@ -47,6 +57,34 @@ pub(super) struct SfzScan {
 }
 
 pub(super) fn scan_sfz(path: &Path) -> anyhow::Result<SfzScan> {
+    let walked = walk_sfz(path)?;
+    let mut weight = SfzSampleWeight::default();
+    for sample in &walked.samples {
+        weight.files += 1;
+        match std::fs::metadata(&sample.path) {
+            Ok(metadata) if metadata.is_file() => weight.bytes += metadata.len(),
+            _ if !sample.unexpanded => weight.missing += 1,
+            _ => {}
+        }
+    }
+    Ok(SfzScan {
+        weight,
+        includes: walked.includes,
+    })
+}
+
+struct Sample {
+    path: PathBuf,
+    /// 参照か `default_path=` に、展開しない `$` を含む。
+    unexpanded: bool,
+}
+
+struct Walked {
+    samples: Vec<Sample>,
+    includes: Vec<PathBuf>,
+}
+
+fn walk_sfz(path: &Path) -> anyhow::Result<Walked> {
     let text =
         read_sfz_text(path).with_context(|| format!("sfz を読めない: {}", path.display()))?;
     let root_dir = path.parent().unwrap_or_else(|| Path::new(""));
@@ -54,12 +92,12 @@ pub(super) fn scan_sfz(path: &Path) -> anyhow::Result<SfzScan> {
         root_dir,
         default_path: String::new(),
         seen: HashSet::new(),
-        weight: SfzSampleWeight::default(),
+        samples: Vec::new(),
         includes: Vec::new(),
     };
     walker.walk_text(&text, 0);
-    Ok(SfzScan {
-        weight: walker.weight,
+    Ok(Walked {
+        samples: walker.samples,
         includes: walker.includes,
     })
 }
@@ -73,7 +111,7 @@ struct Walker<'a> {
     root_dir: &'a Path,
     default_path: String,
     seen: HashSet<PathBuf>,
-    weight: SfzSampleWeight,
+    samples: Vec<Sample>,
     includes: Vec<PathBuf>,
 }
 
@@ -127,14 +165,8 @@ impl Walker<'_> {
         if !self.seen.insert(path.clone()) {
             return;
         }
-        self.weight.files += 1;
-        match std::fs::metadata(&path) {
-            Ok(metadata) if metadata.is_file() => self.weight.bytes += metadata.len(),
-            _ if !sample.contains('$') && !self.default_path.contains('$') => {
-                self.weight.missing += 1
-            }
-            _ => {}
-        }
+        let unexpanded = sample.contains('$') || self.default_path.contains('$');
+        self.samples.push(Sample { path, unexpanded });
     }
 }
 

@@ -2,7 +2,7 @@
 use anyhow::Result;
 
 use super::{save_plugin_state, RealtimeRenderer};
-use crate::{load_entry, patch_tag::default_owner_wire, CoreConfig};
+use crate::{load_entry, patch_tag_of, CoreConfig};
 
 /// Creates, processes, snapshots and destroys a temporary renderer on the calling
 /// thread. No device, GUI or server is created. The caller must exclude instance
@@ -12,8 +12,8 @@ pub(crate) fn prepare_native_state(bundle: &str, id: &str, patch: &str) -> Resul
     let entry = load_entry(bundle)?;
     let config = CoreConfig {
         plugin_id: Some(id.into()),
-        // native 準備に対応する音源はどれも拡張子の既定所有者。
-        patch_path: Some(default_owner_wire(patch)),
+        // Altitude のように拡張子の既定所有者でない音源もあるので、タグは plugin から引く。
+        patch_path: Some(format!("{patch}:{}", patch_tag_of(Some(id), bundle))),
         sample_rate: 48_000.0,
         buffer_size: 256,
         ..Default::default()

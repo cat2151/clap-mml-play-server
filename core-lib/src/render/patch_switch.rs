@@ -40,10 +40,10 @@ impl RealtimeRenderer {
             return Ok(());
         }
         match target {
-            PatchTarget::ApricotPreset(path) => {
+            PatchTarget::SynthPatch { path, tag } => {
                 self.forget_cartridge_program();
                 let id = self.plugin_id.clone();
-                super::apricot_patch::load_apricot_preset(self.plugin_instance_mut(), &id, &path)?;
+                super::synthpatch::load_synthpatch(self.plugin_instance_mut(), &id, &path, &tag)?;
             }
             PatchTarget::NinerPreset(path) => {
                 self.forget_cartridge_program();
@@ -115,7 +115,10 @@ impl RealtimeRenderer {
         let wire = parse_patch_wire(patch)?;
         let path = wire.path.to_string();
         Ok(match wire.form {
-            PatchForm::ApricotPreset => PatchTarget::ApricotPreset(path),
+            PatchForm::SynthPatch => PatchTarget::SynthPatch {
+                path,
+                tag: wire.tag.to_string(),
+            },
             PatchForm::NinerPreset => PatchTarget::NinerPreset(path),
             PatchForm::Cartridge => PatchTarget::Cartridge(parse_cartridge_patch_path(&path)?),
             PatchForm::Sfz => PatchTarget::Sfz(path),
@@ -179,7 +182,7 @@ impl RealtimeRenderer {
         keeps_voices_across_patch_load(&self.plugin_id)
     }
 
-    pub(super) fn plugin_instance_mut(&mut self) -> &mut PluginInstance<MidiRenderHost> {
+    pub(crate) fn plugin_instance_mut(&mut self) -> &mut PluginInstance<MidiRenderHost> {
         self.plugin_instance
             .as_mut()
             .expect("plugin instance is always present while renderer is alive")
@@ -196,7 +199,8 @@ fn keeps_voices_across_patch_load(plugin_id: &str) -> bool {
 
 /// `set_patch()` の要求を、プラグインへの実際の操作へ翻訳したもの。
 enum PatchTarget {
-    ApricotPreset(String),
+    /// Apricot・Altitude: 内蔵 factory か user file を preset-load。タグで送り先の製品を確かめる。
+    SynthPatch { path: String, tag: String },
     /// Niner: 本体の factory 音色から組んだ state をロード。
     NinerPreset(String),
     /// Dexed: cartridge SysEx + Program Change。

@@ -13,7 +13,7 @@
    （`plugin-presets/src/u_he.rs`）
 3. `.h2p` を送る前に、ファイルの `#AM=` が載っている plugin の製品名と一致するかを host 側で照合し、違えば送らない
    （`core-lib/src/h2p.rs` の `check_h2p_model`）。instance 生成時・`set_patch()`・catalog 向け state 準備の全部で
-4. Zebralette3 の `has_builtin_effects()` は `true`、voicing は `AssumePoly`
+4. Zebralette3 の `has_builtin_effects()` は `true`、voicing は TyrellN6 と同じく `VCC` の `Mode` から読む（[0023](0023-tyrelln6-h2p.md)）
 5. 表示名は Zebralette3 だけ `:z` を残す（`1 Poly Keys/x.h2p:z`）。client の音色一覧は plugin のタグを表示名へ足す
 
 ## 理由
@@ -22,7 +22,7 @@
   取り違えを止められるのは host の照合だけ
 - 3 つの名前は factory preset 全件（Zebralette3 382 件・TyrellN6 669 件）で製品名と一致した
 - Zebralette3 の factory preset は 382 件中 332 件が `#Reverb=1` か `#Delay=1`。TyrellN6 は 0 件
-- `probe-voicing` は `Features: Mono` の preset でも Poly と判定した。mono を読む根拠が無い
+- `probe-voicing` は `Features: Mono` の preset でも Poly と判定した。`VCC` の `Mode` は、鳴らした和音と単音の音量比と合う
 
 ## 却下した案
 

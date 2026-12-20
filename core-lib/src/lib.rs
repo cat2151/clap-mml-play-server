@@ -23,6 +23,8 @@ mod logging;
 #[cfg(feature = "host")]
 pub mod midi;
 #[cfg(feature = "host")]
+pub mod nakst;
+#[cfg(feature = "host")]
 pub mod patch_list;
 #[cfg(feature = "host")]
 pub mod patch_state_prepare;
@@ -127,7 +129,7 @@ pub use floe::{
     floe_note_assignments, floe_preset_is_percussion, is_floe_preset_path, FLOE_PLUGIN_ID,
 };
 #[cfg(feature = "host")]
-pub use h2p::{is_h2p_patch_path, TYRELLN6_PLUGIN_ID, ZEBRALETTE3_PLUGIN_ID};
+pub use h2p::{h2p_product_of, is_h2p_patch_path, TYRELLN6_PLUGIN_ID, ZEBRALETTE3_PLUGIN_ID};
 #[cfg(feature = "host")]
 pub use host::{
     builtin_plugin_path, load_builtin_entry, load_entry, PluginEntry, BUILTIN_PLUGIN_PATH_PREFIX,
@@ -143,9 +145,9 @@ pub use patch_state_prepare::{prepare_clap_patch_state, PatchStateError};
 #[cfg(feature = "host")]
 pub use patch_tag::{
     default_owner_wire, display_from_wire, display_from_wire_str, parse_patch_wire,
-    patch_display_from_embedded_json, patch_from_embedded_json, split_display, wire_from_display,
-    PatchTagRow, PatchWire, PatchWireError, MAX_PATCH_TAG_LEN, PATCH_FILTER_QUERY_JSON_KEY,
-    PATCH_JSON_KEY,
+    patch_display_from_embedded_json, patch_from_embedded_json, patch_stem, split_display,
+    wire_from_display, PatchTagRow, PatchWire, PatchWireError, MAX_PATCH_TAG_LEN,
+    PATCH_FILTER_QUERY_JSON_KEY, PATCH_JSON_KEY,
 };
 #[cfg(feature = "host")]
 pub use pipeline::{
@@ -163,7 +165,21 @@ pub use plugin_catalog::{kind_for_patch, plugin_kinds, PatchBases, PluginKind};
 #[cfg(feature = "host")]
 pub use plugin_presets::jc303::is_jc303_preset_path;
 #[cfg(feature = "host")]
+pub use plugin_presets::nakst::{
+    AltitudeMacro, AltitudeState, ApricotState, ALTITUDE_STATE_VERSION, APRICOT_STATE_VERSION,
+};
+#[cfg(feature = "host")]
 pub use plugin_presets::sforzando::sfz_files_without_cc1;
+#[cfg(feature = "host")]
+pub use plugin_presets::six_sines::{SixSinesPatch, SIX_SINES_VERIFIED_VERSION};
+#[cfg(feature = "host")]
+pub use plugin_presets::u_he::{H2pControl, H2pPatch, H2P_VERIFIED_VERSION};
+#[cfg(feature = "host")]
+pub use plugin_presets::vaporizer2::{
+    ensure_default_vaporizer2_mod_wheel, VvpPatch, VAPORIZER2_VERIFIED_VERSION,
+};
+#[cfg(feature = "host")]
+pub use plugin_presets::Cc1Reach;
 #[cfg(feature = "host")]
 pub use render::{
     create_renderers_parallel, plugin_requires_serial_instantiation, probe_plugin_capabilities,

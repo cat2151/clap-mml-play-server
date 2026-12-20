@@ -10,7 +10,7 @@ const ALL_FORMS: [PatchForm; 11] = [
     PatchForm::H2p,
     PatchForm::Jc303Preset,
     PatchForm::CacheWav,
-    PatchForm::ApricotPreset,
+    PatchForm::SynthPatch,
     PatchForm::NinerPreset,
 ];
 
@@ -26,7 +26,7 @@ fn index_of(form: PatchForm) -> usize {
         PatchForm::H2p => 6,
         PatchForm::Jc303Preset => 7,
         PatchForm::CacheWav => 8,
-        PatchForm::ApricotPreset => 9,
+        PatchForm::SynthPatch => 9,
         PatchForm::NinerPreset => 10,
     }
 }
@@ -298,5 +298,85 @@ fn every_u_he_product_tag_is_in_the_table() {
             .map(|r| r.owner)
             .collect::<Vec<_>>();
         assert_eq!(found, [product.product], "{product:?}");
+    }
+}
+
+#[test]
+fn the_a_tag_routes_synthpatch_to_altitude_only() {
+    let wire =
+        parse_patch_wire("Altitude.clap/patches/Factory Basses/BA Edge.synthpatch:a").unwrap();
+    assert_eq!(
+        (wire.form, wire.tag, wire.owner),
+        (PatchForm::SynthPatch, "a", "Altitude")
+    );
+    assert_eq!(
+        parse_patch_wire("Patches/Pad.synthpatch:").unwrap().owner,
+        "Apricot"
+    );
+    assert!(matches!(
+        parse_patch_wire("x.h2p:a"),
+        Err(PatchWireError::UnknownTag { .. })
+    ));
+}
+
+/// plugin 側のタグ（`patch_tag_of`）と表の追加タグが食い違うと、catalog に出た音色が鳴らない。
+#[test]
+fn every_nakst_synth_tag_is_in_the_table() {
+    for synth in plugin_presets::nakst::NAKST_SYNTHS {
+        let found = rows()
+            .filter(|r| r.form == PatchForm::SynthPatch && r.tag == synth.patch_tag)
+            .map(|r| r.owner)
+            .collect::<Vec<_>>();
+        assert_eq!(found, [synth.product], "{synth:?}");
+        assert_eq!(
+            cmrt_server_config::patch_tag_of(Some(synth.plugin_id), "x.clap"),
+            synth.patch_tag
+        );
+    }
+}
+
+#[test]
+fn patch_stem_drops_folders_known_extensions_and_tags() {
+    for (display, expected) in [
+        (
+            "ProgramData/Surge Synth Team/OB-Xf/Patches/Bass/Slim Jim.fxp:o",
+            "Slim Jim",
+        ),
+        (
+            "Altitude.clap/patches/Factory Leads/LD Constant.synthpatch:a",
+            "LD Constant",
+        ),
+        ("niner.clap/hh.niner", "hh"),
+        (
+            "1 Poly Keys/Applicant Replicant.h2p:z",
+            "Applicant Replicant",
+        ),
+        ("01 Basses/Abgrund.h2p", "Abgrund"),
+        ("factory/dice_acid.json", "dice_acid"),
+        (
+            "patches_3rdparty/Winds/Reed To Pipe Morph.fxp",
+            "Reed To Pipe Morph",
+        ),
+        ("OR Organ Rotary 2.vvp", "OR Organ Rotary 2"),
+        ("sfz/Brass/trombone-SOLO.sfz", "trombone-SOLO"),
+        ("com.Plogue.Aria/Keys/Airy Bells.ARIAX", "Airy Bells"),
+        ("Bass/Bass 1.sxsnp", "Bass 1"),
+        (r"X:\presets\Warm.Pad.floe-preset", "Warm.Pad"),
+    ] {
+        assert_eq!(patch_stem(display), expected, "{display}");
+    }
+}
+
+#[test]
+fn patch_stem_keeps_dots_and_colons_that_belong_to_the_name() {
+    for (display, expected) in [
+        ("SynprezFM/SynprezFM_22.syx/05 SampleSqr2", "05 SampleSqr2"),
+        ("SynprezFM/SynprezFM_01.syx/05 T.BL-EXPA", "05 T.BL-EXPA"),
+        ("Bank.syx/07 KICK.WAV", "07 KICK.WAV"),
+        ("Pad v1.2", "Pad v1.2"),
+        (".fxp", ".fxp"),
+        ("Pad.fxp:q", "Pad.fxp:q"),
+    ] {
+        assert_eq!(patch_stem(display), expected, "{display}");
     }
 }

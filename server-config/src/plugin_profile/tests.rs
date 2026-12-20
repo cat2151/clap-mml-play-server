@@ -1,5 +1,6 @@
 use super::*;
-mod apricot;
+mod nakst;
+mod support_table;
 use crate::configured_patch_dirs;
 
 const SURGE_AND_DEXED_PROFILES: &str = r#"

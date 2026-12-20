@@ -1,1 +1,2 @@
 - Niner を鳴らしていたパートを別の音源へ切り替え、Niner のインスタンスが1つも残らなくなると、数秒後に play server が落ちるかもしれない（プラグイン本体の解放後に Niner 内部の thread が動くため。builder thread が終わった後に最後の instance が消える経路を確かめていない）
+- Zebralette3 の音色を、音が鳴り終わらないうちに次々と切り替えると、play server が落ちることがある（1 つの instance で factory 音色を順に `switch_patch` し、各音を約 0.1 秒だけ鳴らすと、`3 Leads/Jawaka Mini.h2p` への切替で毎回 access violation になる。長めに鳴らす既存の `every_factory_patch_loads_through_switch_patch` は 382 件とも通る。原因が plugin の中か渡し方かは調べていない）

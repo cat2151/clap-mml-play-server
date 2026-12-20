@@ -13,7 +13,7 @@
 1. 判定は I/O の無い純関数 `server_config::preset_origin(plugin_id, display) -> PresetOrigin`
    （`Bundled` / `ManuallyInstalled` / `SfzLibrary(名前)`）。`display` は preset 置き場からの相対パスで、`/` と `\` の両方を受ける
 2. 公式の同梱リストに載っている物だけ `Bundled`、それ以外は全部 `ManuallyInstalled`。リストの粒度は plugin ごとに最小にする
-   - 置いてある物を丸ごと同梱: Apricot・JC303・OB-Xf・Six Sines・TyrellN6・Zebralette3・Floe・Surge XT Effects・Voyage Voyage・Shu・Dragonfly
+   - 置いてある物を丸ごと同梱: Altitude・Apricot・JC303・OB-Xf・Six Sines・TyrellN6・Zebralette3・Floe・Surge XT Effects・Voyage Voyage・Shu・Dragonfly
    - Dexed: 先頭要素が `Dexed_01.syx` か `SynprezFM`（`assets/builtin_pgm.zip` が展開する物）
    - Surge XT: `patches_factory/…` と、`patches_3rdparty/<作者>/…` のうち入っている版（1.3.4）の repo にある作者
    - Vaporizer2: 置き場の直下で、repo の `VASTvaporizer/Presets/` 直下にある file 名（`preset_origin/vaporizer2_bundled.txt`）

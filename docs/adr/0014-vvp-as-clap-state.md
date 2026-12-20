@@ -76,7 +76,7 @@ Vaporizer2 の音色ファイル `.vvp` は、**中身の XML に 9 バイト被
   ファイルを置かずに単体テストを書けるようにするため
 
 `m_uPolyMode` の**判定は「`Mono` か」であって綴りの一覧ではない**（新しい Poly 値が増えても poly 側）。
-使い道は TUI 側 `docs/adr/0008-voicing-per-patch.md` の `VvpHeader` 方針。
+使い道は TUI 側 `docs/adr/0008-voicing-per-patch.md` の `CatalogMetadata` 方針。
 
 ## 音色置き場は registry から読む
 

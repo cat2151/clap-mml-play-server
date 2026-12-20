@@ -13,7 +13,7 @@
 3. 音色置き場は registry `HKCU\Software\u-he\TyrellN6` の `DataPath` の下の `Presets\TyrellN6` だけ
    （`plugin-presets/src/u_he.rs`）。config の `patches_dirs` は無視し、`UserPresets` は列挙しない
 4. `.h2p` の送り先はタグで決める。TyrellN6 は既定所有者（空タグ）（[0027](0027-zebralette3-h2p-tag.md)）
-5. mono/poly は読まず `AssumePoly`。`has_builtin_effects()` は `false`（auto reverb 試聴の対象）
+5. mono/poly は `.h2p` の `VCC` の `Mode` から読む（TUI 側 `docs/adr/0008-voicing-per-patch.md`）。`has_builtin_effects()` は `false`（auto reverb 試聴の対象）
 
 ## 理由
 
@@ -21,7 +21,8 @@
   checksum 行と NUL）で、`.h2p` をそのまま渡すと Ok を返し、音色の param が state に載る
 - 置き場を plugin 本体の登録から読むのは Vaporizer2 と同じ理由（再インストールのたびに toml を書き直さない）。
   置き場を 2 つにすると共通の親（display 文字列の基点）が無くなる
-- `#cm=VCC` の `Voicing=` は 1〜8 の値で mono/poly の 2 値ではなく、読む根拠にならない
+- `#cm=VCC` の `Voicing=` は 1〜8 の値で mono/poly の 2 値ではなく、読む根拠にならない。
+  同じ節の `Mode=` は 0 が poly、1・2 が mono で、鳴らした和音と単音の音量比と合う。3 は 2 音まで鳴る duo で、poly に数える
 - 載っている effect は chorus だけで reverb が無い
 
 ## 却下した案

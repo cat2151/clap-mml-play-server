@@ -17,9 +17,11 @@
 //! Dexed で同じ形の罠を踏んでいる（`docs/adr/0003-dexed-program-change-guard.md`）ので採らない。
 
 mod categories;
+mod cc1;
 mod preset_dirs;
 
 pub use categories::VAPORIZER2_CATEGORY_CODES;
+pub use cc1::{ensure_default_vaporizer2_mod_wheel, VvpPatch, VAPORIZER2_VERIFIED_VERSION};
 pub use preset_dirs::vaporizer2_preset_dirs;
 
 use std::io::Read;

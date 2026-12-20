@@ -56,6 +56,13 @@ fn unlisted_parameters_keep_the_init_values() {
 }
 
 #[test]
+fn the_internal_sequencer_does_not_follow_the_host() {
+    let init = r#"<APVTS><PARAM id="seqSyncMode" value="1.0"/></APVTS>"#;
+    let state = jc303_state_blob(&juce_xml::encode(init), r#"{"values":{}}"#, no_choices).unwrap();
+    assert_eq!(param_values(&state), [("seqSyncMode".into(), "0".into())]);
+}
+
+#[test]
 fn mod_knobs_are_written_and_default_like_the_plugin() {
     let decode_root = |state: Vec<u8>| {
         Element::parse(Cursor::new(juce_xml::decode(&state).unwrap().as_bytes())).unwrap()
@@ -105,4 +112,24 @@ fn only_json_files_are_presets() {
     assert!(is_jc303_preset_path("Dice Acid.JSON"));
     assert!(!is_jc303_preset_path("dice_acid.json.tmp"));
     assert!(!is_jc303_preset_path(".json"));
+}
+
+/// 実機の JC303 が公開している CLAP param id と一致すること。
+#[test]
+fn param_ids_are_the_juce_string_hash() {
+    assert_eq!(juce_param_id("cutoff"), 2_945_903_597);
+    assert_eq!(juce_param_id("lfoDestination"), 3_053_209_241);
+    assert_eq!(juce_param_id("modSlot3Amount"), 1_198_944_843);
+}
+
+#[test]
+fn a_choice_is_numbered_by_its_display_names() {
+    let text = |id, value: f64| {
+        assert_eq!(id, juce_param_id("filterType"));
+        Ok(["Clean", "Spicy", "Acid"][(value * 2.0).round() as usize].to_string())
+    };
+    assert_eq!(choice_index("filterType", "Clean", text).unwrap(), 0);
+    assert_eq!(choice_index("filterType", "Acid", text).unwrap(), 2);
+    assert!(choice_index("filterType", "None", text).is_err());
+    assert!(choice_index("filterType", "Acid", |_, _| bail!("unreadable")).is_err());
 }

@@ -6,6 +6,7 @@ use clack_extensions::note_ports::NoteDialects;
 
 use super::*;
 use crate::pipeline::mml_render_stateless;
+use crate::Cc1Reach;
 
 /// Surge が CLAP note 経路のままであること。ここが MIDI へ落ちると velocity の量子化が
 /// 変わり、既存の出音とディスクキャッシュが一致しなくなる。
@@ -63,4 +64,50 @@ fn surge_still_probes_voicing_instead_of_skipping_it() {
 
     assert!(!report.probe.skipped);
     assert!(report.probe.blocks > 0);
+}
+
+/// clap-mml-render-tui が接続から決めた分類と、実機の音程の照合。分類そのものは同 repo の
+/// `cc1/routing/surge.rs` のテストが同じ音色で確かめる。
+#[test]
+#[ignore = "実 Surge XT CLAP と factory 音色が要る"]
+fn cc1_moves_the_pitch_only_where_the_connection_says_so() {
+    let entry = load_entry(&plugin_path(SURGE_CLAP_ENV)).unwrap();
+    let root = std::path::PathBuf::from(std::env::var("PROGRAMDATA").unwrap()).join("Surge XT");
+    let id = "org.surge-synth-team.surge-xt";
+    for (patch, expected) in [
+        ("patches_factory/Basses/FM Bass 5.fxp", Cc1Reach::FixedPitch),
+        ("patches_factory/Leads/Probability.fxp", Cc1Reach::Vibrato),
+        (
+            "patches_3rdparty/TNMG/Basses/Rude Individual.fxp",
+            Cc1Reach::Vibrato,
+        ),
+        (
+            "patches_3rdparty/Jacky Ligon/Ambiance/Next Spring.fxp",
+            Cc1Reach::Vibrato,
+        ),
+        (
+            "patches_3rdparty/Giana Brotherz/FX/1 2 3 Auf Die.fxp",
+            Cc1Reach::Vibrato,
+        ),
+        ("patches_factory/Basses/Piano Bass.fxp", Cc1Reach::NonPitch),
+        (
+            "patches_3rdparty/Bluelight/Keys/Digi Piano.fxp",
+            Cc1Reach::NonPitch,
+        ),
+        (
+            "patches_3rdparty/Giana Brotherz/Basses/Distorro.fxp",
+            Cc1Reach::NonPitch,
+        ),
+        (
+            "patches_3rdparty/Dan Maurer/Synths/Big Brass.fxp",
+            Cc1Reach::NonPitch,
+        ),
+        (
+            "patches_3rdparty/John Valentine/Brass/French Horn.fxp",
+            Cc1Reach::NonPitch,
+        ),
+    ] {
+        let state = crate::prepare_clap_patch_state(id, &root.join(patch)).unwrap();
+        cc1_pitch::assert_pitch_follows(patch, id, &entry, &state, expected);
+    }
 }

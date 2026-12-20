@@ -38,8 +38,8 @@ pub fn resolve_patch_catalog(
     plugin_path: &str,
     configured: Option<&[String]>,
 ) -> PatchCatalogResolution {
-    if plugin_presets::apricot::is_apricot(plugin_id, plugin_path) {
-        return crate::apricot_catalog::resolve(plugin_path);
+    if let Some(synth) = plugin_presets::nakst::nakst_synth_of(plugin_id, plugin_path) {
+        return crate::nakst_catalog::resolve(synth, plugin_path);
     }
     if plugin_presets::niner::is_niner(plugin_id, plugin_path) {
         return crate::niner_catalog::resolve(plugin_path);
@@ -63,8 +63,8 @@ pub fn resolve_patch_catalog_roots(
     plugin_path: &str,
     configured: Option<&[String]>,
 ) -> PatchCatalogResolution {
-    if plugin_presets::apricot::is_apricot(plugin_id, plugin_path) {
-        return crate::apricot_catalog::roots(plugin_path);
+    if let Some(synth) = plugin_presets::nakst::nakst_synth_of(plugin_id, plugin_path) {
+        return crate::nakst_catalog::roots(synth, plugin_path);
     }
     if plugin_presets::niner::is_niner(plugin_id, plugin_path) {
         return crate::niner_catalog::roots(plugin_path);

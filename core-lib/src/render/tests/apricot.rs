@@ -117,3 +117,5 @@ fn every_factory_patch_routes_and_changes_state() {
     }
     assert_eq!(states.len(), patches.len(), "選択が反映されない音色がある");
 }
+
+mod routing;

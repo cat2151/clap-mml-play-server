@@ -1,4 +1,4 @@
-//! clack の get_factory は先頭 ID だけを問い合わせるため、Apricot の draft-2 を直接呼ぶ。
+//! clack の get_factory は先頭 ID だけを問い合わせるため、nakst 製音源の draft-2 を直接呼ぶ。
 use std::ffi::{c_char, c_void, CStr};
 use std::path::{Path, PathBuf};
 
@@ -7,6 +7,7 @@ use clack_host::prelude::PluginEntry;
 use clap_sys::factory::preset_discovery::*;
 use clap_sys::universal_plugin_id::clap_universal_plugin_id;
 use clap_sys::version::CLAP_VERSION;
+use plugin_presets::nakst::NakstSynth;
 
 #[derive(Default)]
 struct Discovery {
@@ -55,12 +56,12 @@ unsafe extern "C" fn begin(
     unsafe {
         let data = &mut *((*receiver).receiver_data.cast::<Discovery>());
         if let Some(key) = key.as_ref().and_then(|_| CStr::from_ptr(key).to_str().ok()) {
-            if plugin_presets::apricot::valid_factory_key(key) {
+            if plugin_presets::nakst::valid_factory_key(key) {
                 data.keys.push(key.to_owned());
                 return true;
             }
         }
-        data.error = Some("Apricot factory key が不正".into());
+        data.error = Some("factory key が不正".into());
     }
     false
 }
@@ -72,7 +73,7 @@ unsafe extern "C" fn error(
     // SAFETY: receiver_data points at our live Discovery.
     unsafe {
         (*((*receiver).receiver_data.cast::<Discovery>())).error =
-            Some(format!("Apricot discovery error {code}"));
+            Some(format!("discovery error {code}"));
     }
 }
 unsafe extern "C" fn plugin_id(
@@ -104,9 +105,11 @@ impl Drop for Provider {
 }
 
 /// No GUI, plugin instance, audio device, or persistent file is created.
-pub(super) fn factory_patches(bundle: &Path) -> Result<Vec<PathBuf>> {
+pub(super) fn factory_patches(synth: &NakstSynth, bundle: &Path) -> Result<Vec<PathBuf>> {
+    let product = synth.product;
     // SAFETY: the caller selected this installed CLAP bundle.
-    let entry = unsafe { PluginEntry::load(bundle) }.context("Apricot のロードに失敗")?;
+    let entry = unsafe { PluginEntry::load(bundle) }
+        .with_context(|| format!("{product} のロードに失敗"))?;
     let get_factory = entry
         .raw_entry()
         .get_factory
@@ -151,30 +154,31 @@ pub(super) fn factory_patches(bundle: &Path) -> Result<Vec<PathBuf>> {
                 .cast::<clap_preset_discovery_factory>()
                 .as_ref()
         })
-        .context("Apricot preset discovery が無い")?;
+        .with_context(|| format!("{product} preset discovery が無い"))?;
         let count = factory.count.context("provider count が無い")?(factory);
         let descriptor = factory
             .get_descriptor
             .context("provider descriptor が無い")?;
         let found = (0..count).any(|i| {
-            descriptor(factory, i).as_ref().is_some_and(|d| {
-                !d.id.is_null()
-                    && CStr::from_ptr(d.id) == c"nakst.Apricot.preset_discovery_provider"
-            })
+            descriptor(factory, i)
+                .as_ref()
+                .is_some_and(|d| !d.id.is_null() && CStr::from_ptr(d.id) == synth.provider_id)
         });
-        ensure!(found, "Apricot provider が無い");
+        ensure!(found, "{product} provider が無い");
         let raw = factory.create.context("provider create が無い")?(
             factory,
             &indexer,
-            c"nakst.Apricot.preset_discovery_provider".as_ptr(),
+            synth.provider_id.as_ptr(),
         );
-        let provider_ref = raw.as_ref().context("Apricot provider を生成できない")?;
+        let provider_ref = raw
+            .as_ref()
+            .with_context(|| format!("{product} provider を生成できない"))?;
         let provider = Provider(raw);
         ensure!(
             provider_ref.init.context("provider init が無い")?(raw),
-            "Apricot provider init に失敗"
+            "{product} provider init に失敗"
         );
-        ensure!(data.plugin_location, "Apricot factory location が無い");
+        ensure!(data.plugin_location, "{product} factory location が無い");
         ensure!(
             provider_ref.get_metadata.context("get_metadata が無い")?(
                 raw,
@@ -182,11 +186,15 @@ pub(super) fn factory_patches(bundle: &Path) -> Result<Vec<PathBuf>> {
                 std::ptr::null(),
                 &receiver
             ),
-            "Apricot metadata に失敗"
+            "{product} metadata に失敗"
         );
         drop(provider);
     }
-    ensure!(data.error.is_none(), "Apricot discovery: {:?}", data.error);
-    ensure!(!data.keys.is_empty(), "Apricot factory が空");
+    ensure!(
+        data.error.is_none(),
+        "{product} discovery: {:?}",
+        data.error
+    );
+    ensure!(!data.keys.is_empty(), "{product} factory が空");
     Ok(data.keys.iter().map(|key| bundle.join(key)).collect())
 }

@@ -39,7 +39,7 @@ const DEFAULT_OWNERS: &[PatchTagRow] = &[
     row(PatchForm::SixSines, "Six Sines"),
     row(PatchForm::H2p, "TyrellN6"),
     row(PatchForm::Jc303Preset, "JC303"),
-    row(PatchForm::ApricotPreset, "Apricot"),
+    row(PatchForm::SynthPatch, "Apricot"),
     row(PatchForm::NinerPreset, "Niner"),
     row(PatchForm::CacheWav, "cache-player"),
 ];
@@ -55,6 +55,11 @@ const EXTRA_TAGS: &[PatchTagRow] = &[
         form: PatchForm::StateFile,
         tag: cmrt_server_config::OBXF_PATCH_TAG,
         owner: "OB-Xf",
+    },
+    PatchTagRow {
+        form: PatchForm::SynthPatch,
+        tag: cmrt_server_config::ALTITUDE_PATCH_TAG,
+        owner: "Altitude",
     },
 ];
 
@@ -230,6 +235,20 @@ pub fn split_display(display: &str) -> (&str, &str) {
         .unwrap_or((display, ""))
 }
 
+/// 表示名から、フォルダ・拡張子・タグを除いた音色名。
+///
+/// 末尾の `.` 以降を無条件に落とすと `05 T.BL-EXPA` のような名前が欠けるので、loader の
+/// 決まる拡張子だけを落とす。cartridge の中の音色は拡張子を持たないので、何も落とさない。
+pub fn patch_stem(display: &str) -> &str {
+    let path = split_display(display.trim()).0;
+    let (dir, leaf) = path.rsplit_once(['/', '\\']).unwrap_or(("", path));
+    let leaf = leaf.trim();
+    if is_cartridge_patch_path(dir) || patch_form_of_path(leaf).is_none() {
+        return leaf;
+    }
+    leaf.rsplit_once('.').map_or(leaf, |(stem, _)| stem)
+}
+
 /// wire から表示名を作る。空タグなら `:` を落とし、非空タグは残す。
 pub fn display_from_wire(wire: &PatchWire<'_>) -> String {
     if wire.tag.is_empty() {
@@ -262,7 +281,7 @@ pub(crate) fn patch_form_of_path(patch: &str) -> Option<PatchForm> {
         .extension()
         .is_some_and(|e| e.eq_ignore_ascii_case("synthpatch"))
     {
-        PatchForm::ApricotPreset
+        PatchForm::SynthPatch
     } else if plugin_presets::niner::is_niner_preset_path(patch) {
         PatchForm::NinerPreset
     } else if is_cartridge_patch_path(patch) {

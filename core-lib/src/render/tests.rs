@@ -34,6 +34,7 @@
 
 use super::*;
 use crate::host::load_entry;
+use clack_extensions::params::{ParamInfoBuffer, PluginParams};
 
 const DEXED_CLAP_ENV: &str = "CMRT_TEST_DEXED_CLAP";
 const SURGE_CLAP_ENV: &str = "CMRT_TEST_SURGE_CLAP";
@@ -98,12 +99,31 @@ fn render_live_note(renderer: &mut RealtimeRenderer) -> Vec<f32> {
     samples
 }
 
+/// parameter の名前。添字が parameter ID。
+fn parameter_names(instance: &mut RealtimeRenderer) -> Vec<String> {
+    let handle = instance.plugin_instance_mut().plugin_handle();
+    let params = handle.get_extension::<PluginParams>().unwrap();
+    (0..params.count(&handle))
+        .map(|index| {
+            let mut buffer = ParamInfoBuffer::new();
+            let info = params.get_info(&handle, index, &mut buffer).unwrap();
+            assert_eq!(info.id.get(), index, "parameter ID が連番でない");
+            String::from_utf8_lossy(info.name).into_owned()
+        })
+        .collect()
+}
+
+mod altitude;
 mod apricot;
 mod cache_player;
 mod cartridge;
+mod cc1_pitch;
+mod cc1_routing;
 mod dexed;
 mod floe;
+mod h2p_cc1;
 mod jc303;
+mod mono_patches;
 mod niner;
 mod obxf;
 mod plugin_id;

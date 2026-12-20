@@ -17,7 +17,6 @@ use crate::sforzando::SfzStreaming;
 use crate::CoreConfig;
 use cmrt_server_config::PatchForm;
 
-mod apricot_patch;
 mod capability_probe;
 mod cartridge_patch;
 mod descriptor;
@@ -31,6 +30,7 @@ mod patch_state;
 mod patch_switch;
 mod playback;
 mod prepared_state;
+mod synthpatch;
 pub(crate) use prepared_state::prepare_native_state;
 mod h2p_patch;
 mod jc303_patch;
@@ -218,8 +218,8 @@ impl RealtimeRenderer {
             } else if wire.form == PatchForm::H2p {
                 // まだ `process()` を回していないので反映は遅れない（空回しは要らない）。
                 load_h2p_state(&mut plugin_instance, &descriptor.id, patch)?;
-            } else if wire.form == PatchForm::ApricotPreset {
-                apricot_patch::load_apricot_preset(&mut plugin_instance, &descriptor.id, patch)?;
+            } else if wire.form == PatchForm::SynthPatch {
+                synthpatch::load_synthpatch(&mut plugin_instance, &descriptor.id, patch, wire.tag)?;
             } else if wire.form == PatchForm::NinerPreset {
                 niner_patch::load_niner_preset(&mut plugin_instance, &descriptor.id, patch)?;
             } else if wire.form == PatchForm::Jc303Preset {

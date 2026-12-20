@@ -101,6 +101,10 @@ fn plugins_shipped_whole_are_bundled() {
             APRICOT_PLUGIN_ID,
             "Apricot.clap/patches/Factory Arps/AR Dirty Square FD.synthpatch",
         ),
+        (
+            ALTITUDE_PLUGIN_ID,
+            "Altitude.clap/patches/Factory Basses/BA Edge.synthpatch:a",
+        ),
         (JC303_PLUGIN_ID, "factory/dice_acid.json"),
         (NINER_PLUGIN_ID, "niner.clap/808.niner"),
         (

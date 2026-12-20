@@ -6,15 +6,16 @@
 //! StateManager::{getProgramStateInformation,getPluginStateInformation,setPluginStateInformation}
 //! の program/state の違いに合わせて包む（v1.0.0 でも同形式）。
 
+mod voicing;
+pub use voicing::obxf_is_mono;
+
 pub const OBXF_PLUGIN_ID: &str = "org.surge-synth-team.OB-Xf";
 pub const OBXF_PATCH_TAG: &str = "o";
 
-/// FXP の program XML を plugin state の `<program>` に包む。
-/// パラメータ・VoiceMatrix・音色情報と streaming version はそのまま残す。
-pub fn obxf_state_blob(fxp: &[u8]) -> anyhow::Result<Vec<u8>> {
+/// FXP の program XML。
+fn program_of(fxp: &[u8]) -> anyhow::Result<xmltree::Element> {
     use crate::surge_fx::juce_xml;
     use anyhow::{ensure, Context};
-    use xmltree::{Element, XMLNode};
 
     let header = fxp.get(..60).context("OB-Xf FXP header が短い")?;
     ensure!(
@@ -25,12 +26,23 @@ pub fn obxf_state_blob(fxp: &[u8]) -> anyhow::Result<Vec<u8>> {
     ensure!(fxp.len() - 60 == length, "OB-Xf FXP の chunk 長が不一致");
     let xml = juce_xml::decode(&fxp[60..])?;
     // 一部 factory FXP は JUCE の XML 長に末尾の NUL も含めている。
-    let mut program = Element::parse(xml.trim_end_matches('\0').as_bytes())
+    let program = xmltree::Element::parse(xml.trim_end_matches('\0').as_bytes())
         .context("OB-Xf program XML が不正")?;
     ensure!(
         program.name == "OB-Xf" && program.get_child("program").is_none(),
         "OB-Xf program XML ではない"
     );
+    Ok(program)
+}
+
+/// FXP の program XML を plugin state の `<program>` に包む。
+/// パラメータ・VoiceMatrix・音色情報と streaming version はそのまま残す。
+pub fn obxf_state_blob(fxp: &[u8]) -> anyhow::Result<Vec<u8>> {
+    use crate::surge_fx::juce_xml;
+    use anyhow::Context;
+    use xmltree::{Element, XMLNode};
+
+    let mut program = program_of(fxp)?;
     let version = program
         .attributes
         .get("ob-xf_version")

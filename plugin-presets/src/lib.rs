@@ -5,7 +5,7 @@
 //! 背景は `docs/adr/0006-no-generic-clap-preset-api.md`。
 
 pub mod airwindows_consolidated;
-pub mod apricot;
+mod cc1;
 pub mod dexed;
 pub mod dragonfly;
 mod drum_kit_note;
@@ -14,16 +14,19 @@ pub mod floe;
 pub mod jc303;
 pub mod juce_value_tree;
 mod lexical_path;
+pub mod nakst;
 pub mod niner;
 pub mod obxf;
 pub mod patch_list;
 pub mod sforzando;
 pub mod shu;
+pub mod six_sines;
 pub mod surge_fx;
 pub mod tone3000;
 pub mod u_he;
 pub mod vaporizer2;
 pub mod voyage_voyage;
 
+pub use cc1::Cc1Reach;
 pub use drum_kit_note::DrumKitNote;
 pub use lexical_path::lexical_absolute;

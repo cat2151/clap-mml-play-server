@@ -1,6 +1,6 @@
 # ADR 0006: CLAP 汎用 preset API は原則採らない
 
-- 状態: 採用（Apricot の preset API 利用は例外）
+- 状態: 採用（Apricot・Altitude の preset API 利用は例外）
 - 関連: [0001](0001-measured-plugin-capabilities.md) / [0004](0004-syx-format-and-persistent-ids.md) /
   [0007](0007-patch-string-decides-the-plugin.md) / [0014](0014-vvp-as-clap-state.md)
 
@@ -51,6 +51,12 @@ factory の参照は bundle を container とする仮想パスにし、user pre
 外部 host に渡すときは native instance で読み込んで owned state にする。
 実体のない factory file を通常のファイル読み込みへ渡してはいけない。
 catalog 構築時には provider をロードするが、server 起動時の基点解決では列挙しない。
+
+同じ作者（nakst）の Altitude 1.6.9 も、同じ形の provider（`nakst.Altitude.preset_discovery_provider`）と
+load key（`patches/Factory <カテゴリ>/<名前>.synthpatch`）で factory 449 音色を返し、全件の切替と、
+準備した state を別 instance に読み込んだ結果の一致を確認できたので、同じ adapter に製品の表
+（`plugin_presets::nakst`）として加える。Apricot と Altitude は互いの `.synthpatch` を区別せず読むので、
+送り先は patch タグで決める（Apricot が既定所有者、Altitude は `:a`。[0026](0026-patch-tag-decides-the-owner.md)）。
 
 これは汎用 API への移行ではない。optional API の有無と同期完了の根拠は今後も plugin ごとに確認する。
 埋め込み資源を解析して抜き出す方式は公開契約が無く、音色を別途配布・保存する必要もないため採らない。

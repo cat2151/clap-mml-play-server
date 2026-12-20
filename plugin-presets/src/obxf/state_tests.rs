@@ -1,7 +1,7 @@
 use super::*;
 use crate::surge_fx::juce_xml;
 
-fn fxp(xml: &str) -> Vec<u8> {
+pub(super) fn fxp(xml: &str) -> Vec<u8> {
     let chunk = juce_xml::encode(xml);
     let mut bytes = vec![0; 60];
     bytes[..4].copy_from_slice(b"CcnK");

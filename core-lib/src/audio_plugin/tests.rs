@@ -290,7 +290,7 @@ fn tyrelln6_patches_route_to_tyrelln6_only() {
     );
     assert_eq!(
         plugin_voicing_source(Some(TYRELLN6_PLUGIN_ID), "TyrellN6.clap"),
-        PluginVoicingSource::AssumePoly
+        PluginVoicingSource::CatalogMetadata
     );
 }
 
@@ -324,7 +324,7 @@ fn the_display_tag_splits_h2p_between_tyrelln6_and_zebralette3() {
     ));
     assert_eq!(
         plugin_voicing_source(Some(ZEBRALETTE3_PLUGIN_ID), "Zebralette3.clap"),
-        PluginVoicingSource::AssumePoly
+        PluginVoicingSource::CatalogMetadata
     );
 }
 

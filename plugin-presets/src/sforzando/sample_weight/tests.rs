@@ -59,6 +59,15 @@ fn counts_samples_through_includes_default_path_and_spaced_names() {
             missing: 1,
         }
     );
+    let files = sfz_sample_files(&dir.join("Programs/root.sfz")).unwrap();
+    let expected = [
+        "Samples/a.wav",
+        "Samples/b c.wav",
+        "Samples/Sub/d.wav",
+        "Other/e.wav",
+        "Other/missing.wav",
+    ];
+    assert_eq!(files, expected.map(|file| normalize(&dir, &[file])));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

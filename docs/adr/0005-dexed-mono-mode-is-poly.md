@@ -16,7 +16,7 @@ instance 生成直後・cartridge program を選んだ後・`set_patch(None)`（
 
 ## なぜこれが重要か
 
-TUI 側は Surge 以外のプラグインの patch を**すべて poly とみなす**
+TUI 側は、音色から mono / poly を読めないプラグインの patch を**すべて poly とみなす**
 （`VoicingPolicy::AssumePoly`）。これは Dexed については実測に基づく事実であって、
 推測ではない。
 
